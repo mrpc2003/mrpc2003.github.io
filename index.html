@@ -22,19 +22,40 @@
   }
 })();
 </script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..600&amp;family=Noto+Sans+KR:wght@300..500&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&amp;display=swap">
 <link rel="stylesheet" href="style.css">
 <script src="main.js" defer></script>
 </head>
 <body>
 
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="lens"><circle cx="7" cy="7" r="6"/></clipPath>
+    <symbol id="m-vlm" viewBox="0 0 22 14"><circle class="d d-vlm" cx="15" cy="7" r="6"/></symbol>
+    <symbol id="m-robot" viewBox="0 0 22 14"><circle class="d d-robot" cx="15" cy="7" r="6"/></symbol>
+    <symbol id="m-vla" viewBox="0 0 22 14">
+      <circle class="d-vlm" cx="7" cy="7" r="6"/>
+      <circle class="d-robot" cx="15" cy="7" r="6"/>
+      <circle class="d-vla" cx="15" cy="7" r="6" clip-path="url(#lens)"/>
+      <circle class="d" cx="7" cy="7" r="6" fill="none"/>
+      <circle class="d" cx="15" cy="7" r="6" fill="none"/>
+    </symbol>
+    <symbol id="m-other" viewBox="0 0 22 14"><circle class="d" cx="15" cy="7" r="6" fill="none"/></symbol>
+    <symbol id="m-dot-vlm" viewBox="0 0 14 14"><circle class="d d-vlm" cx="7" cy="7" r="6"/></symbol>
+    <symbol id="m-dot-robot" viewBox="0 0 14 14"><circle class="d d-robot" cx="7" cy="7" r="6"/></symbol>
+    <symbol id="m-dot-other" viewBox="0 0 14 14"><circle class="d" cx="7" cy="7" r="6" fill="none"/></symbol>
+  </defs>
+</svg>
+
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
-<header class="runhead">
-  <div class="wrap runhead-inner">
-    <a class="brand" href="index.html">김우현 <span class="brand-tag">VLA · AI</span></a>
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><svg class="mk mk-brand" viewBox="0 0 22 14" aria-hidden="true"><use href="#m-vla"/></svg>김우현 <span class="brand-tag">VLA · AI</span></a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="#research">Research</a>
       <a href="#projects">Projects</a>
@@ -43,67 +64,106 @@
       <a href="#certs">Certifications</a>
       <a href="archive.html">Archive</a>
     </nav>
-    <div class="runhead-actions">
-      <button id="theme-toggle" class="theme-btn" type="button" aria-pressed="false" aria-label="다크 모드로 전환">
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-      </button>
-      <a class="head-cv" href="cv.pdf">CV</a>
+    <div class="nav-end">
+      <button id="theme-toggle" class="lamp" type="button" aria-pressed="false" aria-label="다크 모드로 전환"></button>
+      <a class="tag solid head-cv" href="cv.pdf">CV</a>
     </div>
   </div>
+  <div class="wrap"><div class="progress" aria-hidden="true"><i></i></div></div>
 </header>
 
 <main id="main">
 
-  <section id="about" class="titleblock" aria-labelledby="h-about">
+  <section id="about" class="hero" aria-labelledby="h-about">
     <div class="wrap">
-      <p class="venue">Machine Intelligence Lab · 국민대학교 AI학부</p>
-      <div class="byline">
-        <h1 id="h-about"><span class="name-ko">김우현</span> <span class="name-en">Woohyun Kim</span></h1>
-        <p class="affil">국민대학교 인공지능학부 3학년 · <a href="http://mi.kookmin.ac.kr/" target="_blank" rel="noopener">Machine Intelligence Lab</a> 학부연구생 (지도교수 이재구)</p>
-        <ul class="contact-line">
-          <li><a href="cv.pdf">CV (PDF)</a></li>
-          <li><a href="https://github.com/mrpc2003" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/woohyun-kim-118433126/" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="mailto:mrpc2003@kookmin.ac.kr">Email</a></li>
-        </ul>
+      <p class="venue S">Machine Intelligence Lab · 국민대학교 AI학부</p>
+
+      <div class="opening">
+        <h1 id="h-about" class="who"><span class="name-ko">김우현</span> <span class="name-en">Woohyun Kim</span></h1>
+        <p class="affil">국민대학교 인공지능학부 <span class="nowrap">3학년 · <a class="box" href="http://mi.kookmin.ac.kr/" target="_blank" rel="noopener">Machine Intelligence Lab</a></span> 학부연구생 <span class="nowrap">(지도교수 이재구)</span></p>
+        <p class="abstract L">제한된 메모리와 연산 자원 안에서 <span class="nowrap">시각·언어·행동(VLA)</span> 및 멀티모달 모델의 동작 안정성과 추론 효율을 함께 평가하는 연구에 관심이 있습니다. <mark class="hl vlm">다중 이미지 VLM</mark> 추론 개입 재현과 <mark class="hl robot">로봇 조작 정책</mark>(Diffusion Policy·VLA)의 실기 평가를 중심으로 연구하고 있습니다.</p>
       </div>
-      <div class="front">
-        <p class="abstract">제한된 메모리와 연산 자원 안에서 시각·언어·행동(VLA) 및 멀티모달 모델의 동작 안정성과 추론 효율을 함께 평가하는 연구에 관심이 있습니다. 다중 이미지 VLM 추론 개입 재현과 로봇 조작 정책(Diffusion Policy·VLA)의 실기 평가를 중심으로 연구하고 있습니다.</p>
-        <dl class="facts" aria-label="주요 성과 요약">
-          <div class="fact">
-            <dt>IRC 2026</dt>
-            <dd class="fact-v">동상</dd>
-            <dd class="fact-l">제21회 국제로봇콘테스트 · 예선 1위·본선 4위</dd>
-          </div>
-          <div class="fact">
-            <dt>ICLR 2026 REPRO</dt>
-            <dd class="fact-v">+4.19%p</dd>
-            <dd class="fact-l">MuirBench 2,600문항 독립 재현 <span class="nowrap">(Qwen2.5-VL-3B)</span></dd>
-          </div>
-          <div class="fact">
-            <dt>UNDERGRAD GPA</dt>
-            <dd class="fact-v">4.16 / 4.5</dd>
-            <dd class="fact-l">국민대학교 인공지능학부 전체 평점</dd>
-          </div>
-          <div class="fact">
-            <dt>DESIGN CONTEST</dt>
-            <dd class="fact-v">동상</dd>
-            <dd class="fact-l">Autodesk Fusion360 Design Contest · 2025</dd>
-          </div>
-        </dl>
+
+      <ul class="tags contact-line">
+        <li><a class="tag solid" href="cv.pdf">CV (PDF)</a></li>
+        <li><a class="tag" href="https://github.com/mrpc2003" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a class="tag" href="https://www.linkedin.com/in/woohyun-kim-118433126/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a class="tag" href="mailto:mrpc2003@kookmin.ac.kr">Email</a></li>
+      </ul>
+
+      <figure class="fig1" id="fig1" hidden>
+        <div class="fig1-stage plate">
+          <span class="tl S" data-track="vlm"><svg class="mk mk-dot" viewBox="0 0 14 14" aria-hidden="true"><use href="#m-dot-vlm"/></svg>VLM</span>
+          <span class="tl S" data-track="robot"><svg class="mk mk-dot" viewBox="0 0 14 14" aria-hidden="true"><use href="#m-dot-robot"/></svg>VLA · Robot</span>
+          <svg id="fig1-svg" class="fig1-svg" tabindex="0" role="slider" aria-label="두 연구 트랙의 개념도. 좌우 화살표로 시점을 옮깁니다."></svg>
+        </div>
+        <figcaption class="figcap S">
+          <span class="no">Fig. A</span>
+          <span class="cap">위 트랙은 이미지 사이 구분자 토큰의 은닉 상태를 키우는 추론 개입, 아래 트랙은 Policy Server가 계산한 <span class="nowrap">action chunk</span>가 Action Queue와 안전 게이트를 거쳐 실물에서 실행되는 흐름입니다. 점선은 개입 전 상태와 목표 궤적, 실선은 개입 후 상태와 실제 실행 명령, 긴 파선은 안전 한계입니다. 두 연구는 제한된 연산 안에서 동작 안정성과 추론 효율을 함께 묻습니다. 측정값이 아닌 개념도입니다.</span>
+          <output id="fig1-out" aria-live="off"><span class="o-vlm">VLM</span><span class="o-robot">VLA · Robot</span></output>
+        </figcaption>
+      </figure>
+
+      <div class="author">
+        <div class="focus" data-reveal>
+          <p class="notes-h S">Research focus</p>
+          <ul class="focus-list">
+            <li><a href="#st-delim"><span class="f-m"><svg class="mk mk-one" viewBox="0 0 14 14" aria-hidden="true"><use href="#m-dot-vlm"/></svg></span><span class="f-k S">VLM</span><span class="f-v">다중 이미지 추론 개입의 독립 재현</span></a></li>
+            <li><a href="#st-chess"><span class="f-m"><svg class="mk" viewBox="0 0 22 14" aria-hidden="true"><use href="#m-vla"/></svg></span><span class="f-k S">VLA</span><span class="f-v">원격 정책 서버와 엣지 실행을 잇는 실물 조작</span></a></li>
+            <li><a href="#st-eval"><span class="f-m"><svg class="mk mk-one" viewBox="0 0 14 14" aria-hidden="true"><use href="#m-dot-robot"/></svg></span><span class="f-k S">Robot</span><span class="f-v">대회 실기 로그와 영상의 실패 단계 대조</span></a></li>
+          </ul>
+        </div>
+
+        <div class="notes" data-reveal>
+          <p class="notes-h S">Highlights</p>
+          <dl class="facts" aria-label="주요 성과 요약">
+            <div class="fact">
+              <dt>IRC 2026</dt>
+              <dd class="fact-v">동상</dd>
+              <dd class="fact-l">제21회 국제로봇콘테스트 · 예선 1위·본선 4위</dd>
+            </div>
+            <div class="fact">
+              <dt>ICLR 2026 REPRO</dt>
+              <dd class="fact-v">+4.19%p</dd>
+              <dd class="fact-l">MuirBench 2,600문항 독립 재현 <span class="nowrap">(Qwen2.5-VL-3B)</span></dd>
+            </div>
+            <div class="fact">
+              <dt>UNDERGRAD GPA</dt>
+              <dd class="fact-v">4.16 / 4.5</dd>
+              <dd class="fact-l">국민대학교 인공지능학부 전체 평점</dd>
+            </div>
+            <div class="fact">
+              <dt>DESIGN CONTEST</dt>
+              <dd class="fact-v">동상</dd>
+              <dd class="fact-l">Autodesk Fusion360 Design Contest · 2025</dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="research" class="sec" aria-labelledby="h-research">
     <div class="wrap">
-      <h2 id="h-research" class="opener"><span class="opener-t">대표 연구</span> <span class="opener-l">SELECTED RESEARCH</span></h2>
+      <div class="rh">
+        <h2 id="h-research" class="opener"><span class="opener-t">대표 연구</span> <span class="opener-l">SELECTED RESEARCH</span></h2>
+        <p class="rh-aside S"><a class="u" href="archive.html">Archive</a></p>
+      </div>
 
-      <article class="study" aria-labelledby="st-delim">
+      <p class="key S" aria-label="연구 분야 표시">
+        <span><svg class="mk mk-one" viewBox="0 0 14 14" aria-hidden="true"><use href="#m-dot-vlm"/></svg>VLM · 멀티모달 추론</span>
+        <span><svg class="mk" viewBox="0 0 22 14" aria-hidden="true"><use href="#m-vla"/></svg>VLA · 시각·언어·행동</span>
+        <span><svg class="mk mk-one" viewBox="0 0 14 14" aria-hidden="true"><use href="#m-dot-robot"/></svg>Robot · 실기 제어와 평가</span>
+      </p>
+
+      <article class="study" data-m="vlm" aria-labelledby="st-delim" data-reveal>
+        <div class="study-side">
+          <svg class="mk mk-study mk-one" viewBox="0 0 14 14" role="img" aria-label="VLM"><use href="#m-dot-vlm"/></svg>
+          <span class="side-l S">VLM</span>
+        </div>
         <div class="study-text">
           <h3 id="st-delim">다중 이미지 VLM의 구분자 스케일링 재현</h3>
-          <p class="m"><span>ICLR 2026 논문 독립 재현</span><span class="sep" aria-hidden="true">|</span><span>Machine Intelligence Lab</span><span class="sep" aria-hidden="true">|</span><span class="num">2026.07</span></p>
+          <p class="m"><span class="m-venue"><span class="en">ICLR 2026</span> 논문 독립 재현</span><span class="sep" aria-hidden="true">|</span><span>Machine Intelligence Lab</span><span class="sep" aria-hidden="true">|</span><span class="num">2026.07</span></p>
           <p class="result"><span class="result-v">+4.19<small>%p</small></span> <span class="result-l">37.00% → 41.19% (MuirBench 2,600문항)</span></p>
           <p class="desc">Qwen2.5-VL-3B의 구분자 은닉 상태 스케일링을 원저자 공개 코드를 기반으로 독립 재현하고, 고해상도 비전 어텐션의 메모리 문제에 대응하는 블록 단위 SDPA 평가 경로를 구현했습니다. MuirBench 공개 벤치마크 전체에서 기본 설정 대비 개입 설정의 정확도가 오르는 경향을 부분 재현했습니다.</p>
           <ul class="kw" aria-label="키워드">
@@ -119,7 +179,7 @@
           </p>
         </div>
 
-        <figure class="study-fig chart">
+        <figure class="study-fig chart plate">
           <figcaption class="chart-head">
             <span class="chart-title">MuirBench 전체 2,600문항 정확도</span>
             <span class="chart-deltas">
@@ -178,12 +238,16 @@
         </details>
       </article>
 
-      <article class="study" aria-labelledby="st-chess">
+      <article class="study" data-m="vla" aria-labelledby="st-chess" data-reveal>
+        <div class="study-side">
+          <svg class="mk mk-study" viewBox="0 0 22 14" role="img" aria-label="VLA"><use href="#m-vla"/></svg>
+          <span class="side-l S">VLA</span>
+        </div>
         <div class="study-text">
           <h3 id="st-chess">SO-ARM 101 기반 VLA 체스 로봇</h3>
-          <p class="m"><span>AIM ChessRobot</span><span class="sep" aria-hidden="true">|</span><span>AIM 동아리 3인 팀</span><span class="sep" aria-hidden="true">|</span><span class="num">2026</span></p>
+          <p class="m"><span class="m-venue en">AIM ChessRobot</span><span class="sep" aria-hidden="true">|</span><span>AIM 동아리 3인 팀</span><span class="sep" aria-hidden="true">|</span><span class="num">2026</span></p>
           <p class="result result-text"><span class="result-v">체스말 1개 집기 성공</span> <span class="result-l">SmolVLA(450M) 실물 정책</span></p>
-          <p class="desc">3인 팀으로 SO-ARM 101 로봇팔과 Jetson Orin Nano를 연결하고 텔레오퍼레이션으로 시연 데이터를 수집했습니다. 원격 Policy Server의 SmolVLA(450M)가 계산한 action chunk를 Jetson이 비동기로 받아 안전 게이트를 거쳐 실행하는 구조를 만들었고, 실물에서 SmolVLA 정책으로 체스말 1개를 집는 데 성공했습니다.</p>
+          <p class="desc">3인 팀으로 SO-ARM 101 로봇팔과 Jetson Orin Nano를 연결하고 텔레오퍼레이션으로 시연 데이터를 수집했습니다. 원격 Policy Server의 SmolVLA(450M)가 계산한 <span class="nowrap">action chunk</span>를 Jetson이 비동기로 받아 안전 게이트를 거쳐 실행하는 구조를 만들었고, 실물에서 SmolVLA 정책으로 체스말 1개를 집는 데 성공했습니다.</p>
           <ul class="kw" aria-label="키워드">
             <li>VLA</li>
             <li>SmolVLA</li>
@@ -193,7 +257,7 @@
           <p class="refs refs-none">비공개 팀 자료(링크 제외)</p>
         </div>
 
-        <figure class="study-fig photo">
+        <figure class="study-fig photo plate">
           <img src="assets/img/chessrobot.jpg" alt="SO-ARM 101 로봇팔과 체스판 실물 셋업" width="1200" height="732" loading="lazy" decoding="async">
         </figure>
 
@@ -203,7 +267,7 @@
             <dt>확인하려던 문제</dt>
             <dd>엣지 디바이스(Jetson)와 원격 정책 서버로 나눈 구성에서 VLA 정책이 실물 체스말을 집고 옮길 수 있는지 확인하는 것이 목표입니다. 어떤 수를 둘지는 python-chess·Stockfish가 맡고, VLA는 집기·옮기기 조작만 담당하도록 역할을 나눴습니다.</dd>
             <dt>구성</dt>
-            <dd>SO-ARM 101 + Jetson Orin Nano 8GB, 손목 카메라 마운트 직접 설계. Jetson은 관측 수집·action queue·안전 게이트(clamp, timeout, stale action 무시, E-stop)를 맡고, Policy Server는 LeRobot·SmolVLA로 action chunk를 계산합니다. top-view 호모그래피로 8×8 보드 점유를 인식하고 python-chess로 합법수를 검증합니다.</dd>
+            <dd>SO-ARM 101 + Jetson Orin Nano 8GB, 손목 카메라 마운트 직접 설계. Jetson은 관측 수집·action queue·안전 게이트(clamp, timeout, stale action 무시, E-stop)를 맡고, Policy Server는 LeRobot·SmolVLA로 <span class="nowrap">action chunk</span>를 계산합니다. top-view 호모그래피로 8×8 보드 점유를 인식하고 python-chess로 합법수를 검증합니다.</dd>
             <dt>진행 범위</dt>
             <dd>캘리브레이션, 텔레오퍼레이션 시연 데이터 수집, 정책 서버–Jetson 실행 구조 구성 후 실물에서 SmolVLA 정책으로 체스말 1개 집기에 성공했습니다.</dd>
             <dt>한계</dt>
@@ -212,10 +276,14 @@
         </details>
       </article>
 
-      <article class="study" aria-labelledby="st-eval">
+      <article class="study" data-m="robot" aria-labelledby="st-eval" data-reveal>
+        <div class="study-side">
+          <svg class="mk mk-study mk-one" viewBox="0 0 14 14" role="img" aria-label="Robot"><use href="#m-dot-robot"/></svg>
+          <span class="side-l S">Robot</span>
+        </div>
         <div class="study-text">
           <h3 id="st-eval">종이접기·휴머노이드 로봇의 실기 평가</h3>
-          <p class="m"><span>IROS 2026 Robotic Origami Challenge</span><span class="sep" aria-hidden="true">|</span><span>제21회 국제로봇콘테스트</span><span class="sep" aria-hidden="true">|</span><span class="num nowrap">2026.06 – 2026.11</span></p>
+          <p class="m"><span class="m-venue en">IROS 2026 Robotic Origami Challenge</span><span class="sep" aria-hidden="true">|</span><span>제21회 국제로봇콘테스트</span><span class="sep" aria-hidden="true">|</span><span class="num nowrap">2026.06 – 2026.11</span></p>
           <p class="result result-text"><span class="result-v">동상</span> <span class="result-l">제21회 국제로봇콘테스트(IRC) · 예선 1위·본선 4위</span></p>
           <p class="desc">두 로봇 대회에서 학습·제출 기록과 실기 로그를 정리하고, 영상과 대조해 실패가 발생한 단계를 분류했습니다. 제21회 국제로봇콘테스트(IRC)에서는 팀이 동상을 받았습니다.</p>
           <ul class="kw" aria-label="키워드">
@@ -231,7 +299,7 @@
           </p>
         </div>
 
-        <figure class="study-fig panel">
+        <figure class="study-fig panel plate">
           <figcaption class="panel-head">
             <span class="panel-title">REAL-ROBOT POLICY EVALUATION</span>
             <span class="panel-date">2026.06 – 11</span>
@@ -265,200 +333,315 @@
 
   <section id="projects" class="sec" aria-labelledby="h-projects">
     <div class="wrap">
-      <h2 id="h-projects" class="opener"><span class="opener-t">프로젝트</span> <span class="opener-l">PROJECTS</span></h2>
+      <div class="rh">
+        <h2 id="h-projects" class="opener"><span class="opener-t">프로젝트</span> <span class="opener-l">PROJECTS</span></h2>
+        <p class="rh-aside S"><a class="u" href="https://github.com/mrpc2003" target="_blank" rel="noopener">Code on GitHub</a></p>
+      </div>
       <p class="lead">연구실·수업·대회에서 직접 구현한 프로젝트입니다. 공개 가능한 코드와 자료를 연결했습니다.</p>
 
-      <div class="filters" role="group" aria-label="프로젝트 분야 필터" hidden>
-        <button type="button" data-filter="all" aria-pressed="true">전체 <span class="cnt">16</span></button>
-        <button type="button" data-filter="robotics" aria-pressed="false">로보틱스 <span class="cnt">2</span></button>
-        <button type="button" data-filter="vision" aria-pressed="false">비전 <span class="cnt">4</span></button>
-        <button type="button" data-filter="llm" aria-pressed="false">LLM·NLP <span class="cnt">3</span></button>
-        <button type="button" data-filter="efficient" aria-pressed="false">효율화·시스템 <span class="cnt">3</span></button>
-        <button type="button" data-filter="data" aria-pressed="false">데이터·추천 <span class="cnt">1</span></button>
-        <button type="button" data-filter="iot" aria-pressed="false">IoT·임베디드 <span class="cnt">2</span></button>
-        <button type="button" data-filter="sw" aria-pressed="false">소프트웨어 <span class="cnt">2</span></button>
-        <button type="button" data-filter="design" aria-pressed="false">디자인 <span class="cnt">1</span></button>
+      <div class="filters tags" role="group" aria-label="프로젝트 분야 필터" hidden>
+        <button class="tag" type="button" data-filter="all" aria-pressed="true">전체 <span class="cnt">16</span></button>
+        <button class="tag" type="button" data-filter="robotics" aria-pressed="false">로보틱스 <span class="cnt">2</span></button>
+        <button class="tag" type="button" data-filter="vision" aria-pressed="false">비전 <span class="cnt">4</span></button>
+        <button class="tag" type="button" data-filter="llm" aria-pressed="false">LLM·NLP <span class="cnt">3</span></button>
+        <button class="tag" type="button" data-filter="efficient" aria-pressed="false">효율화·시스템 <span class="cnt">3</span></button>
+        <button class="tag" type="button" data-filter="data" aria-pressed="false">데이터·추천 <span class="cnt">1</span></button>
+        <button class="tag" type="button" data-filter="iot" aria-pressed="false">IoT·임베디드 <span class="cnt">2</span></button>
+        <button class="tag" type="button" data-filter="sw" aria-pressed="false">소프트웨어 <span class="cnt">2</span></button>
+        <button class="tag" type="button" data-filter="design" aria-pressed="false">디자인 <span class="cnt">1</span></button>
       </div>
+      <p class="key S" aria-label="프로젝트 분야 표시">
+        <span><svg class="mk mk-one" viewBox="0 0 14 14" aria-hidden="true"><use href="#m-dot-vlm"/></svg>비전 · VLM</span>
+        <span><svg class="mk mk-one" viewBox="0 0 14 14" aria-hidden="true"><use href="#m-dot-robot"/></svg>로보틱스</span>
+        <span><svg class="mk mk-one" viewBox="0 0 14 14" aria-hidden="true"><use href="#m-dot-other"/></svg>LLM · 시스템 · 데이터 · IoT · SW · 디자인</span>
+      </p>
+    </div>
 
-      <div class="entries" id="project-list">
-        <article class="entry has-fig" data-cat="robotics">
-          <h3>WarehouseSort 순수 RGB Diffusion Policy</h3>
-          <div class="m"><p class="m-date">2026 · MI Study 07</p></div>
-          <figure class="entry-fig"><img src="assets/img/warehousesort.jpg" alt="WarehouseSort 순수 RGB Diffusion Policy 평가 화면" width="1024" height="512" loading="lazy" decoding="async"></figure>
-          <p class="desc">깊이 센서·시뮬레이터 특권 상태 없이 RGB 영상과 관절 상태만 쓰는 Diffusion Policy를 Colab T4로 학습했습니다. 결과 확인 전 시드를 고정한 600에피소드 평가에서 가중 소포 정렬 정확도 90.75%(외란 조건 73.36%)를 기록했습니다.</p>
-          <ul class="kw" aria-label="키워드"><li>ManiSkill 3</li><li>Diffusion Policy</li></ul>
-          <p class="refs">
-            <a href="https://github.com/mrpc2003/berlin-marso-hackathon" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://github.com/mrpc2003/berlin-marso-hackathon/blob/HEAD/media/medium_demo.gif" target="_blank" rel="noopener">데모 GIF</a>
-          </p>
-        </article>
+    <div class="index entries" id="project-list" data-index>
+      <article class="entry row has-fig" data-cat="robotics" data-m="robot">
+        <div class="row-in">
+          <div class="c-date m"><p class="m-date">2026 · MI Study 07</p></div>
+          <div class="c-title">
+            <h3>WarehouseSort 순수 RGB Diffusion Policy</h3>
+            <p class="desc">깊이 센서·시뮬레이터 특권 상태 없이 RGB 영상과 관절 상태만 쓰는 Diffusion Policy를 Colab T4로 학습했습니다. 결과 확인 전 시드를 고정한 600에피소드 평가에서 가중 소포 정렬 정확도 90.75%(외란 조건 73.36%)를 기록했습니다.</p>
+            <ul class="kw" aria-label="키워드"><li>ManiSkill 3</li><li>Diffusion Policy</li></ul>
+            <p class="refs">
+              <a href="https://github.com/mrpc2003/berlin-marso-hackathon" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://github.com/mrpc2003/berlin-marso-hackathon/blob/HEAD/media/medium_demo.gif" target="_blank" rel="noopener">데모 GIF</a>
+            </p>
+          </div>
+          <figure class="c-fig entry-fig"><img src="assets/img/warehousesort.jpg" alt="WarehouseSort 순수 RGB Diffusion Policy 평가 화면" width="1024" height="512" loading="lazy" decoding="async"></figure>
+          <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="로보틱스"><use href="#m-robot"/></svg></div>
+        </div>
+      </article>
 
-        <article class="entry" data-cat="efficient vision">
-          <h3>가지치기·4비트 양자화 평가</h3>
-          <div class="m"><p class="m-date">2026.11 · 엣지컴퓨팅 개인 과제</p><p class="m-track"><span>QUANTIZATION</span> <span>W4A4 · QAT</span></p></div>
-          <p class="desc">ResNet-18(CIFAR-100)에서 비구조적 희소화와 채널 단위 구조적 가지치기를 비교해, 밀집 연산 환경(CPU 1-thread, batch 1)에서는 구조적 가지치기에서만 추론 지연이 약 49% 감소함을 확인했습니다. MobileNetV2 W4A4는 PTQ 61.54% → 15에폭 QAT 71.42%였습니다.</p>
-          <ul class="kw" aria-label="키워드"><li>Pruning</li><li>PTQ/QAT</li></ul>
-          <p class="refs refs-none">비공개 과제</p>
-        </article>
+      <article class="entry row" data-cat="efficient vision" data-m="vlm">
+        <div class="row-in">
+          <div class="c-date m"><p class="m-date">2026.11 · 엣지컴퓨팅 개인 과제</p></div>
+          <div class="c-fig c-track"><p class="m-track"><span class="m-track-k">QUANTIZATION</span> <span class="m-track-v">W4A4 · QAT</span></p></div>
+          <div class="c-title">
+            <h3>가지치기·4비트 양자화 평가</h3>
+            <p class="desc">ResNet-18(CIFAR-100)에서 비구조적 희소화와 채널 단위 구조적 가지치기를 비교해, 밀집 연산 환경(CPU 1-thread, batch 1)에서는 구조적 가지치기에서만 추론 지연이 약 49% 감소함을 확인했습니다. MobileNetV2 W4A4는 PTQ 61.54% → 15에폭 QAT 71.42%였습니다.</p>
+            <ul class="kw" aria-label="키워드"><li>Pruning</li><li>PTQ/QAT</li></ul>
+            <p class="refs refs-none">비공개 과제</p>
+          </div>
+          <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="비전"><use href="#m-vlm"/></svg></div>
+        </div>
+      </article>
 
-        <article class="entry has-fig" data-cat="vision">
-          <h3>MVTec LOCO AD 구조적·논리적 이상 탐지</h3>
-          <div class="m"><p class="m-date">2026.05–06 · 인공지능보안 (7팀)</p></div>
-          <figure class="entry-fig is-diagram"><img src="assets/img/anomaly.jpg" alt="MVTec LOCO AD 이상 탐지 MLFP 히트맵 비교" width="1200" height="385" loading="lazy" decoding="async"></figure>
-          <p class="desc">산업 이미지의 구조적·논리적 이상을 PatchCore·MLFP-KNN 계열로 비교하고 AU-sPRO로 진단했습니다.</p>
-          <ul class="kw" aria-label="키워드"><li>Anomaly Detection</li><li>PatchCore</li></ul>
-          <p class="refs">
-            <a href="https://github.com/mrpc2003/Anomaly-Detection-Public" target="_blank" rel="noopener">GitHub</a>
-          </p>
-        </article>
+      <article class="entry row has-fig" data-cat="vision" data-m="vlm">
+        <div class="row-in">
+          <div class="c-date m"><p class="m-date">2026.05–06 · 인공지능보안 (7팀)</p></div>
+          <div class="c-title">
+            <h3>MVTec LOCO AD 구조적·논리적 이상 탐지</h3>
+            <p class="desc">산업 이미지의 구조적·논리적 이상을 PatchCore·MLFP-KNN 계열로 비교하고 <span class="nowrap">AU-sPRO</span>로 진단했습니다.</p>
+            <ul class="kw" aria-label="키워드"><li>Anomaly Detection</li><li>PatchCore</li></ul>
+            <p class="refs">
+              <a href="https://github.com/mrpc2003/Anomaly-Detection-Public" target="_blank" rel="noopener">GitHub</a>
+            </p>
+          </div>
+          <figure class="c-fig entry-fig is-diagram"><img src="assets/img/anomaly.jpg" alt="MVTec LOCO AD 이상 탐지 MLFP 히트맵 비교" width="1200" height="385" loading="lazy" decoding="async"></figure>
+          <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="비전"><use href="#m-vlm"/></svg></div>
+        </div>
+      </article>
 
-        <article class="entry has-fig" data-cat="data">
-          <h3>KMU RecSys 26 Steam 추천 파이프라인</h3>
-          <div class="m"><p class="m-date">2026.06 · 추천시스템설계 Kaggle</p></div>
-          <figure class="entry-fig is-diagram"><img src="assets/img/recsys.jpg" alt="KMU RecSys 26 Steam 데이터 연도별 상호작용 분포" width="1200" height="640" loading="lazy" decoding="async"></figure>
-          <p class="desc">Steam 사용자–게임 평점 예측에서 SVD++·LightGCN을 모델링하고 검증 리포트와 재현성 감사를 정리했습니다.</p>
-          <ul class="kw" aria-label="키워드"><li>LightGCN</li><li>SVD++</li></ul>
-          <p class="refs">
-            <a href="https://github.com/mrpc2003/kmu-rec-sys-26-steam" target="_blank" rel="noopener">GitHub</a>
-          </p>
-        </article>
+      <article class="entry row has-fig" data-cat="data">
+        <div class="row-in">
+          <div class="c-date m"><p class="m-date">2026.06 · 추천시스템설계 Kaggle</p></div>
+          <div class="c-title">
+            <h3>KMU RecSys 26 Steam 추천 파이프라인</h3>
+            <p class="desc">Steam 사용자–게임 평점 예측에서 SVD++·LightGCN을 모델링하고 검증 리포트와 재현성 감사를 정리했습니다.</p>
+            <ul class="kw" aria-label="키워드"><li>LightGCN</li><li>SVD++</li></ul>
+            <p class="refs">
+              <a href="https://github.com/mrpc2003/kmu-rec-sys-26-steam" target="_blank" rel="noopener">GitHub</a>
+            </p>
+          </div>
+          <figure class="c-fig entry-fig is-diagram"><img src="assets/img/recsys.jpg" alt="KMU RecSys 26 Steam 데이터 연도별 상호작용 분포" width="1200" height="640" loading="lazy" decoding="async"></figure>
+          <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="데이터·추천"><use href="#m-other"/></svg></div>
+        </div>
+      </article>
 
-        <article class="entry has-fig" data-cat="vision">
-          <h3>단일 음식 사진 3D 부피 복원 &amp; NeRF</h3>
-          <div class="m"><p class="m-date">2026.03–08 · MI Lab (2인)</p></div>
-          <figure class="entry-fig"><img src="assets/img/nerf.jpg" alt="Nerfstudio nerfacto 렌더링 결과 프레임" width="540" height="338" loading="lazy" decoding="async"></figure>
-          <p class="desc">SAM 3.1·DepthPro 기반 파이프라인에 크기 의존 Smooth Scale 보정을 더해 Phase-I Private 0.37 MAPE를 기록했고, 선행 스터디로 nerfacto 30k 학습·렌더를 수행했습니다.</p>
-          <ul class="kw" aria-label="키워드"><li>3D Vision</li><li>Nerfstudio</li></ul>
-          <p class="refs">
-            <a href="https://github.com/mrpc2003/nerf-project-renders" target="_blank" rel="noopener">NeRF 렌더</a>
-          </p>
-        </article>
+      <article class="entry row has-fig" data-cat="vision" data-m="vlm">
+        <div class="row-in">
+          <div class="c-date m"><p class="m-date">2026.03–08 · MI Lab (2인)</p></div>
+          <div class="c-title">
+            <h3>단일 음식 사진 3D 부피 복원 &amp; NeRF</h3>
+            <p class="desc">SAM 3.1·DepthPro 기반 파이프라인에 크기 의존 Smooth Scale 보정을 더해 Phase-I Private 0.37 MAPE를 기록했고, 선행 스터디로 nerfacto 30k 학습·렌더를 수행했습니다.</p>
+            <ul class="kw" aria-label="키워드"><li>3D Vision</li><li>Nerfstudio</li></ul>
+            <p class="refs">
+              <a href="https://github.com/mrpc2003/nerf-project-renders" target="_blank" rel="noopener">NeRF 렌더</a>
+            </p>
+          </div>
+          <figure class="c-fig entry-fig"><img src="assets/img/nerf.jpg" alt="Nerfstudio nerfacto 렌더링 결과 프레임" width="540" height="338" loading="lazy" decoding="async"></figure>
+          <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="비전"><use href="#m-vlm"/></svg></div>
+        </div>
+      </article>
 
-        <article class="entry" data-cat="vision">
-          <h3>ViT · Swin · ResNet-50 아키텍처·보정 재현</h3>
-          <div class="m"><p class="m-date">2026.07 · MI Lab 프로젝트 3</p><p class="m-track"><span>CALIBRATION</span> <span>ViT / Swin / ResNet</span></p></div>
-          <p class="desc">Park &amp; Kim (ICLR 2022)을 부분 재현해 CIFAR-100 300에폭에서 ResNet-50 82.53% · Swin-Ti 76.45% · ViT-Ti 67.36%를 비교하고, ECE와 NLL·Brier 사이의 지표 순위 차이를 관찰했습니다.</p>
-          <ul class="kw" aria-label="키워드"><li>ViT</li><li>Calibration</li></ul>
-        </article>
+      <article class="entry row" data-cat="vision" data-m="vlm">
+        <div class="row-in">
+          <div class="c-date m"><p class="m-date">2026.07 · MI Lab 프로젝트 3</p></div>
+          <div class="c-fig c-track"><p class="m-track"><span class="m-track-k">CALIBRATION</span> <span class="m-track-v">ViT / Swin / ResNet</span></p></div>
+          <div class="c-title">
+            <h3>ViT · Swin · ResNet-50 아키텍처·보정 재현</h3>
+            <p class="desc">Park &amp; Kim (ICLR 2022)을 부분 재현해 CIFAR-100 300에폭에서 ResNet-50 82.53% · Swin-Ti 76.45% · ViT-Ti 67.36%를 비교하고, ECE와 NLL·Brier 사이의 지표 순위 차이를 관찰했습니다.</p>
+            <ul class="kw" aria-label="키워드"><li>ViT</li><li>Calibration</li></ul>
+          </div>
+          <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="비전"><use href="#m-vlm"/></svg></div>
+        </div>
+      </article>
 
-        <article class="entry" data-cat="llm">
-          <h3>GPT-2 124M 구현 및 DDP 분산 학습</h3>
-          <div class="m"><p class="m-date">2026 · MI Lab LLM 스터디</p><p class="m-track"><span>DISTRIBUTED LLM</span> <span>GPT-2 124M · DDP</span></p></div>
-          <p class="desc">GPT-2 124M을 바닥부터 구현해 Hugging Face 가중치 이식 일치를 검증하고 TF32·BF16·FlashAttention·DDP 설정을 정리했습니다.</p>
-          <ul class="kw" aria-label="키워드"><li>GPT-2</li><li>DDP</li></ul>
-        </article>
+      <article class="entry row" data-cat="llm">
+        <div class="row-in">
+          <div class="c-date m"><p class="m-date">2026 · MI Lab LLM 스터디</p></div>
+          <div class="c-fig c-track"><p class="m-track"><span class="m-track-k">DISTRIBUTED LLM</span> <span class="m-track-v">GPT-2 124M · DDP</span></p></div>
+          <div class="c-title">
+            <h3>GPT-2 124M 구현 및 DDP 분산 학습</h3>
+            <p class="desc">GPT-2 124M을 바닥부터 구현해 Hugging Face 가중치 이식 일치를 검증하고 TF32·BF16·FlashAttention·DDP 설정을 정리했습니다.</p>
+            <ul class="kw" aria-label="키워드"><li>GPT-2</li><li>DDP</li></ul>
+          </div>
+          <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="LLM·NLP"><use href="#m-other"/></svg></div>
+        </div>
+      </article>
 
-        <article class="entry" data-cat="llm efficient">
-          <h3>DistilBERT LoRA 랭크 스캔 vs 전체 미세조정</h3>
-          <div class="m"><p class="m-date">2026.05 · 자연어처리 · MI Lab 프로젝트 2</p><p class="m-track"><span>PEFT · LORA</span> <span>LoRA r=4/8/16</span></p></div>
-          <p class="desc">SST-2에서 LoRA 랭크(r=4/8/16)별 메모리·성능을 전체 미세조정과 비교하고 LLaMA 3.1 LoRA 파인튜닝을 실험했습니다.</p>
-          <ul class="kw" aria-label="키워드"><li>LoRA</li><li>PEFT</li></ul>
-        </article>
+      <article class="entry row" data-cat="llm efficient">
+        <div class="row-in">
+          <div class="c-date m"><p class="m-date">2026.05 · 자연어처리 · MI Lab 프로젝트 2</p></div>
+          <div class="c-fig c-track"><p class="m-track"><span class="m-track-k">PEFT · LORA</span> <span class="m-track-v">LoRA r=4/8/16</span></p></div>
+          <div class="c-title">
+            <h3>DistilBERT LoRA 랭크 스캔 vs 전체 미세조정</h3>
+            <p class="desc">SST-2에서 LoRA 랭크(r=4/8/16)별 메모리·성능을 전체 미세조정과 비교하고 LLaMA 3.1 LoRA 파인튜닝을 실험했습니다.</p>
+            <ul class="kw" aria-label="키워드"><li>LoRA</li><li>PEFT</li></ul>
+          </div>
+          <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="LLM·NLP"><use href="#m-other"/></svg></div>
+        </div>
+      </article>
 
-        <article class="entry" data-cat="llm">
-          <h3>Hermes Agent 구조 분석 &amp; DSPy·GEPA 스킬 최적화</h3>
-          <div class="m"><p class="m-date">2026.07 · MI Lab</p><p class="m-track"><span>PROMPT OPT</span> <span>DSPy · GEPA</span></p></div>
-          <p class="desc">Hermes Agent 아키텍처를 정리하고, 실패 로그를 바탕으로 DSPy·GEPA로 SKILL.md 프롬프트를 진화시키는 실험을 했습니다.</p>
-          <ul class="kw" aria-label="키워드"><li>Agents</li><li>DSPy</li></ul>
-        </article>
+      <article class="entry row" data-cat="llm">
+        <div class="row-in">
+          <div class="c-date m"><p class="m-date">2026.07 · MI Lab</p></div>
+          <div class="c-fig c-track"><p class="m-track"><span class="m-track-k">PROMPT OPT</span> <span class="m-track-v">DSPy · GEPA</span></p></div>
+          <div class="c-title">
+            <h3>Hermes Agent 구조 분석 &amp; DSPy·GEPA 스킬 최적화</h3>
+            <p class="desc">Hermes Agent 아키텍처를 정리하고, 실패 로그를 바탕으로 DSPy·GEPA로 SKILL.md 프롬프트를 진화시키는 실험을 했습니다.</p>
+            <ul class="kw" aria-label="키워드"><li>Agents</li><li>DSPy</li></ul>
+          </div>
+          <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="LLM·NLP"><use href="#m-other"/></svg></div>
+        </div>
+      </article>
 
-        <article class="entry" data-cat="efficient">
-          <h3>GPU 서버 연구 재현성 환경 구축</h3>
-          <div class="m"><p class="m-date">2026 · MI Lab 프로젝트 1 (2인)</p><p class="m-track"><span>GPU INFRA</span> <span>Docker · CUDA</span></p></div>
-          <p class="desc">Ubuntu 22.04 베어메탈에 NVIDIA 드라이버·Docker·NVIDIA Container Toolkit을 구성하고 PyTorch CUDA 컨테이너 재현 키트를 만들었습니다(Titan Xp).</p>
-          <ul class="kw" aria-label="키워드"><li>Docker</li><li>CUDA</li></ul>
-        </article>
+      <article class="entry row" data-cat="efficient">
+        <div class="row-in">
+          <div class="c-date m"><p class="m-date">2026 · MI Lab 프로젝트 1 (2인)</p></div>
+          <div class="c-fig c-track"><p class="m-track"><span class="m-track-k">GPU INFRA</span> <span class="m-track-v">Docker · CUDA</span></p></div>
+          <div class="c-title">
+            <h3>GPU 서버 연구 재현성 환경 구축</h3>
+            <p class="desc">Ubuntu 22.04 베어메탈에 NVIDIA 드라이버·Docker·NVIDIA Container Toolkit을 구성하고 PyTorch CUDA 컨테이너 재현 키트를 만들었습니다(Titan Xp).</p>
+            <ul class="kw" aria-label="키워드"><li>Docker</li><li>CUDA</li></ul>
+          </div>
+          <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="효율화·시스템"><use href="#m-other"/></svg></div>
+        </div>
+      </article>
 
-        <article class="entry" data-cat="robotics">
-          <h3>TurtleBot4 자율탐사 · ArUco · C-space A*</h3>
-          <div class="m"><p class="m-date">2026.10–11 · 운영체제의실제</p><p class="m-track"><span>ROS 2 NAV</span> <span>ROS 2 · A*</span></p></div>
-          <p class="desc">ROS 2와 Occupancy Grid 기반으로 목표를 탐색하고, ArUco 위치 추정과 C-space A* 경로계획을 구현했습니다.</p>
-          <ul class="kw" aria-label="키워드"><li>ROS 2</li><li>Nav</li></ul>
-        </article>
+      <article class="entry row" data-cat="robotics" data-m="robot">
+        <div class="row-in">
+          <div class="c-date m"><p class="m-date">2026.10–11 · 운영체제의실제</p></div>
+          <div class="c-fig c-track"><p class="m-track"><span class="m-track-k">ROS 2 NAV</span> <span class="m-track-v">ROS 2 · A*</span></p></div>
+          <div class="c-title">
+            <h3>TurtleBot4 자율탐사 · ArUco · C-space A*</h3>
+            <p class="desc">ROS 2와 Occupancy Grid 기반으로 목표를 탐색하고, ArUco 위치 추정과 C-space A* 경로계획을 구현했습니다.</p>
+            <ul class="kw" aria-label="키워드"><li>ROS 2</li><li>Nav</li></ul>
+          </div>
+          <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="로보틱스"><use href="#m-robot"/></svg></div>
+        </div>
+      </article>
 
-        <article class="entry" data-cat="iot">
-          <h3>CareDian — 고령자 스마트홈 AIoT 음성 허브</h3>
-          <div class="m"><p class="m-date">2025.08–11 · 팀 코스메테우스 (5인)</p><p class="m-track"><span>SMART HOME AIoT</span> <span>AIoT Voice Hub</span></p></div>
-          <p class="desc">Home Assistant·LG ThinQ API·ESP32 센서·로컬 음성 파이프라인을 통합했습니다. 제23회 임베디드 소프트웨어 경진대회 본선에 진출했고 교내 알파프로젝트에 선정되었습니다.</p>
-          <ul class="kw" aria-label="키워드"><li>Home Assistant</li><li>ESP32</li></ul>
-        </article>
+      <article class="entry row" data-cat="iot">
+        <div class="row-in">
+          <div class="c-date m"><p class="m-date">2025.08–11 · 팀 코스메테우스 (5인)</p></div>
+          <div class="c-fig c-track"><p class="m-track"><span class="m-track-k">SMART HOME AIoT</span> <span class="m-track-v">AIoT Voice Hub</span></p></div>
+          <div class="c-title">
+            <h3>CareDian — 고령자 스마트홈 AIoT 음성 허브</h3>
+            <p class="desc">Home Assistant·LG ThinQ API·ESP32 센서·로컬 음성 파이프라인을 통합했습니다. 제23회 임베디드 소프트웨어 경진대회 본선에 진출했고 교내 알파프로젝트에 선정되었습니다.</p>
+            <ul class="kw" aria-label="키워드"><li>Home Assistant</li><li>ESP32</li></ul>
+          </div>
+          <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="IoT·임베디드"><use href="#m-other"/></svg></div>
+        </div>
+      </article>
 
-        <article class="entry has-fig" data-cat="design">
-          <h3>NomadDesk Pro — Fusion360 Design Contest 동상</h3>
-          <div class="m"><p class="m-date">2025.06 · 국민대 조형대학 주최</p></div>
-          <figure class="entry-fig"><img src="assets/img/nomaddesk.jpg" alt="NomadDesk Pro 모듈형 워크스테이션 설계 렌더링" width="1011" height="552" loading="lazy" decoding="async"></figure>
-          <p class="desc">디지털 노마드를 위한 이동식 3패널 접이식 워크스테이션을 Fusion360으로 설계하고 A1 패널을 제작해 개인 출품했습니다.</p>
-          <ul class="kw" aria-label="키워드"><li>Fusion360</li><li>Product Design</li></ul>
-        </article>
+      <article class="entry row has-fig" data-cat="design">
+        <div class="row-in">
+          <div class="c-date m"><p class="m-date">2025.06 · 국민대 조형대학 주최</p></div>
+          <div class="c-title">
+            <h3>NomadDesk Pro — Fusion360 Design Contest 동상</h3>
+            <p class="desc">디지털 노마드를 위한 이동식 3패널 접이식 워크스테이션을 Fusion360으로 설계하고 A1 패널을 제작해 개인 출품했습니다.</p>
+            <ul class="kw" aria-label="키워드"><li>Fusion360</li><li>Product Design</li></ul>
+          </div>
+          <figure class="c-fig entry-fig"><img src="assets/img/nomaddesk.jpg" alt="NomadDesk Pro 모듈형 워크스테이션 설계 렌더링" width="1011" height="552" loading="lazy" decoding="async"></figure>
+          <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="디자인"><use href="#m-other"/></svg></div>
+        </div>
+      </article>
 
-        <article class="entry has-fig" data-cat="sw">
-          <h3>C++11 ncurses Snake Game</h3>
-          <div class="m"><p class="m-date">2025.06 · C++ 프로그래밍 팀 과제</p></div>
-          <figure class="entry-fig"><img src="assets/img/snake.jpg" alt="C++11 ncurses Snake Game 실행 화면" width="1200" height="832" loading="lazy" decoding="async"></figure>
-          <p class="desc">스테이지·미션·게이트·아이템을 갖춘 터미널 Snake 게임을 C++11과 ncurses로 구현했습니다.</p>
-          <ul class="kw" aria-label="키워드"><li>C++11</li><li>ncurses</li></ul>
-          <p class="refs">
-            <a href="https://github.com/mrpc2003/SnakeGame_Team10" target="_blank" rel="noopener">GitHub</a>
-          </p>
-        </article>
+      <article class="entry row has-fig" data-cat="sw">
+        <div class="row-in">
+          <div class="c-date m"><p class="m-date">2025.06 · C++ 프로그래밍 팀 과제</p></div>
+          <div class="c-title">
+            <h3>C++11 ncurses Snake Game</h3>
+            <p class="desc">스테이지·미션·게이트·아이템을 갖춘 터미널 Snake 게임을 C++11과 ncurses로 구현했습니다.</p>
+            <ul class="kw" aria-label="키워드"><li>C++11</li><li>ncurses</li></ul>
+            <p class="refs">
+              <a href="https://github.com/mrpc2003/SnakeGame_Team10" target="_blank" rel="noopener">GitHub</a>
+            </p>
+          </div>
+          <figure class="c-fig entry-fig"><img src="assets/img/snake.jpg" alt="C++11 ncurses Snake Game 실행 화면" width="1200" height="832" loading="lazy" decoding="async"></figure>
+          <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="소프트웨어"><use href="#m-other"/></svg></div>
+        </div>
+      </article>
 
-        <article class="entry" data-cat="iot">
-          <h3>침입 감지 IoT &amp; MQTT 실내 환경 모니터</h3>
-          <div class="m"><p class="m-date">2022 · KOSS IoT 부트캠프</p><p class="m-track"><span>IOT SYSTEM</span> <span>ESP8266 · MQTT</span></p></div>
-          <p class="desc">ESP8266·Raspberry Pi·MQTT·Node.js·PyQt5로 출입 감지 시스템과 실내 환경 모니터를 구현했습니다.</p>
-          <ul class="kw" aria-label="키워드"><li>MQTT</li><li>ESP8266</li></ul>
-          <p class="refs">
-            <a href="https://github.com/mrpc2003/iot-entrance-detection" target="_blank" rel="noopener">침입 감지</a>
-            <a href="https://github.com/mrpc2003/mqtt-indoor-environment-monitor" target="_blank" rel="noopener">실내 모니터</a>
-          </p>
-        </article>
+      <article class="entry row" data-cat="iot">
+        <div class="row-in">
+          <div class="c-date m"><p class="m-date">2022 · KOSS IoT 부트캠프</p></div>
+          <div class="c-fig c-track"><p class="m-track"><span class="m-track-k">IOT SYSTEM</span> <span class="m-track-v">ESP8266 · MQTT</span></p></div>
+          <div class="c-title">
+            <h3>침입 감지 IoT &amp; MQTT 실내 환경 모니터</h3>
+            <p class="desc">ESP8266·Raspberry Pi·MQTT·Node.js·PyQt5로 출입 감지 시스템과 실내 환경 모니터를 구현했습니다.</p>
+            <ul class="kw" aria-label="키워드"><li>MQTT</li><li>ESP8266</li></ul>
+            <p class="refs">
+              <a href="https://github.com/mrpc2003/iot-entrance-detection" target="_blank" rel="noopener">침입 감지</a>
+              <a href="https://github.com/mrpc2003/mqtt-indoor-environment-monitor" target="_blank" rel="noopener">실내 모니터</a>
+            </p>
+          </div>
+          <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="IoT·임베디드"><use href="#m-other"/></svg></div>
+        </div>
+      </article>
 
-        <article class="entry" data-cat="sw">
-          <h3>Java 콘솔 게임 &amp; 기초 SW 실습</h3>
-          <div class="m"><p class="m-date">2022 · 1학년 전공 교과</p><p class="m-track"><span>CORE SW</span> <span>Java · Python</span></p></div>
-          <p class="desc">Yacht Dice·Blackjack·Bingo·Ghost Chase 콘솔 게임(‘오히려좋아’ 팀)과 역행렬 계산기·동치관계 판별기 등 기초 과제를 구현했습니다.</p>
-          <ul class="kw" aria-label="키워드"><li>Java</li><li>Python</li></ul>
-          <p class="refs">
-            <a href="https://github.com/mrpc2003/java-console-game-collection" target="_blank" rel="noopener">Java</a>
-            <a href="https://github.com/mrpc2003/Inverse-Matrix-Calculator" target="_blank" rel="noopener">역행렬</a>
-            <a href="https://github.com/mrpc2003/equivalence-relation-discriminator" target="_blank" rel="noopener">동치관계</a>
-            <a href="https://github.com/mrpc2003/arduino-coursework-archive" target="_blank" rel="noopener">Arduino</a>
-          </p>
-        </article>
-      </div>
+      <article class="entry row" data-cat="sw">
+        <div class="row-in">
+          <div class="c-date m"><p class="m-date">2022 · 1학년 전공 교과</p></div>
+          <div class="c-fig c-track"><p class="m-track"><span class="m-track-k">CORE SW</span> <span class="m-track-v">Java · Python</span></p></div>
+          <div class="c-title">
+            <h3>Java 콘솔 게임 &amp; 기초 SW 실습</h3>
+            <p class="desc">Yacht Dice·Blackjack·Bingo·Ghost Chase 콘솔 게임(‘오히려좋아’ 팀)과 역행렬 계산기·동치관계 판별기 등 기초 과제를 구현했습니다.</p>
+            <ul class="kw" aria-label="키워드"><li>Java</li><li>Python</li></ul>
+            <p class="refs">
+              <a href="https://github.com/mrpc2003/java-console-game-collection" target="_blank" rel="noopener">Java</a>
+              <a href="https://github.com/mrpc2003/Inverse-Matrix-Calculator" target="_blank" rel="noopener">역행렬</a>
+              <a href="https://github.com/mrpc2003/equivalence-relation-discriminator" target="_blank" rel="noopener">동치관계</a>
+              <a href="https://github.com/mrpc2003/arduino-coursework-archive" target="_blank" rel="noopener">Arduino</a>
+            </p>
+          </div>
+          <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="소프트웨어"><use href="#m-other"/></svg></div>
+        </div>
+      </article>
+    </div>
 
+    <div class="wrap">
       <p class="more-note">대회 참가·학회 참관·교과 탐구와 초·중·고 활동 전체는 <a href="archive.html">Archive</a>에 정리했습니다.</p>
     </div>
   </section>
 
   <section id="awards" class="sec" aria-labelledby="h-awards">
     <div class="wrap">
-      <h2 id="h-awards" class="opener"><span class="opener-t">수상</span> <span class="opener-l">AWARDS &amp; HONORS</span></h2>
+      <div class="rh">
+        <h2 id="h-awards" class="opener"><span class="opener-t">수상</span> <span class="opener-l">AWARDS &amp; HONORS</span></h2>
+      </div>
 
-      <ul class="lines">
-        <li class="line">
-          <p class="line-title"><span class="award-res">동상</span> <strong>제21회 국제로봇콘테스트(IRC) 마트 환경 기반 휴머노이드 로봇 경진대회</strong></p>
-          <div class="m"><p class="num">2026.11</p></div>
-          <p class="line-meta">팀 국민대학교 로봇국 · 예선 1위·본선 4위 · 산업통상부·대구광역시 주최, 한국로봇산업진흥원 주관</p>
-          <p class="refs">
-            <a href="https://cshumanoid.online/leaderboard" target="_blank" rel="noopener">예선 리더보드</a>
-            <a href="https://docs.google.com/spreadsheets/d/1zB2DuV-IadL6fQt2DqYGsGaSH-Lah5ChjYHWAKBEfpI/edit" target="_blank" rel="noopener">본선 점수표</a>
-          </p>
+      <ul class="lines ledger awards">
+        <li class="line row">
+          <div class="c-date m"><p class="num">2026.11</p></div>
+          <div class="c-title">
+            <p class="line-title"><span class="award-res">동상</span> <strong>제21회 국제로봇콘테스트(IRC) 마트 환경 기반 휴머노이드 로봇 경진대회</strong></p>
+            <p class="line-meta">팀 국민대학교 로봇국 · 예선 1위·본선 4위 · 산업통상부·대구광역시 주최, 한국로봇산업진흥원 주관</p>
+          </div>
+          <div class="c-read">
+            <p class="refs">
+              <a href="https://cshumanoid.online/leaderboard" target="_blank" rel="noopener">예선 리더보드</a>
+              <a href="https://docs.google.com/spreadsheets/d/1zB2DuV-IadL6fQt2DqYGsGaSH-Lah5ChjYHWAKBEfpI/edit" target="_blank" rel="noopener">본선 점수표</a>
+            </p>
+          </div>
         </li>
-        <li class="line">
-          <p class="line-title"><span class="award-res">본선 진출</span> <strong>제23회 임베디드 소프트웨어 경진대회 (CareDian)</strong></p>
-          <div class="m"><p class="num">2025.11</p></div>
-          <p class="line-meta">팀 코스메테우스 · 산업통상자원부 주최, KESSIA 주관 · 국민대학교 알파프로젝트 선정</p>
+        <li class="line row">
+          <div class="c-date m"><p class="num">2025.11</p></div>
+          <div class="c-title">
+            <p class="line-title"><span class="award-res">본선 진출</span> <strong>제23회 임베디드 소프트웨어 경진대회 (CareDian)</strong></p>
+            <p class="line-meta">팀 코스메테우스 · 산업통상자원부 주최, KESSIA 주관 · 국민대학교 알파프로젝트 선정</p>
+          </div>
+          <div class="c-read"></div>
         </li>
-        <li class="line">
-          <p class="line-title"><span class="award-res">동상</span> <strong>Autodesk Fusion360 Design Contest (NomadDesk Pro)</strong></p>
-          <div class="m"><p class="num">2025.06</p></div>
-          <p class="line-meta">국민대학교 조형대학 · 개인 출품</p>
+        <li class="line row">
+          <div class="c-date m"><p class="num">2025.06</p></div>
+          <div class="c-title">
+            <p class="line-title"><span class="award-res">동상</span> <strong>Autodesk Fusion360 Design Contest (NomadDesk Pro)</strong></p>
+            <p class="line-meta">국민대학교 조형대학 · 개인 출품</p>
+          </div>
+          <div class="c-read"></div>
         </li>
-        <li class="line">
-          <p class="line-title"><span class="award-res">교내 5건</span> <strong>고교 교내 수상</strong></p>
-          <div class="m"><p class="num">2019–2021</p></div>
-          <p class="line-meta">SW 프로젝트대회 최우수상(1위) · 수학과제연구대회 우수상(2위) · 과학과제연구·물리탐구실험·융합과학챌린지 장려상 — <a href="archive.html#high">Archive</a></p>
+        <li class="line row">
+          <div class="c-date m"><p class="num">2019–2021</p></div>
+          <div class="c-title">
+            <p class="line-title"><span class="award-res">교내 5건</span> <strong>고교 교내 수상</strong></p>
+            <p class="line-meta">SW 프로젝트대회 최우수상(1위) · 수학과제연구대회 우수상(2위) · 과학과제연구·물리탐구실험·융합과학챌린지 장려상 — <a href="archive.html#high">Archive</a></p>
+          </div>
+          <div class="c-read"></div>
         </li>
       </ul>
     </div>
@@ -466,38 +649,56 @@
 
   <section id="experience" class="sec" aria-labelledby="h-exp">
     <div class="wrap">
-      <h2 id="h-exp" class="opener"><span class="opener-t">경력 · 학력</span> <span class="opener-l">EXPERIENCE &amp; EDUCATION</span></h2>
+      <div class="rh">
+        <h2 id="h-exp" class="opener"><span class="opener-t">경력 · 학력</span> <span class="opener-l">EXPERIENCE &amp; EDUCATION</span></h2>
+        <p class="rh-aside S"><a class="u" href="cv.pdf">CV (PDF)</a></p>
+      </div>
 
-      <div class="lines">
-        <div class="line">
-          <h3>학부연구생 · <a href="http://mi.kookmin.ac.kr/" target="_blank" rel="noopener">Machine Intelligence Lab</a></h3>
-          <div class="m"><p class="num">2025.12 – 현재</p><p>국민대학교 인공지능학부</p></div>
-          <p class="line-meta">지도교수 이재구</p>
-          <p class="line-body">멀티모달(VLM) 추론 개입 재현과 로봇 조작 정책 학습·실기 평가를 연구하며, 멀티 GPU Linux 서버를 구축·운용합니다. Stanford CS231n·CS224R 강의를 함께 공부했습니다.</p>
+      <div class="lines ledger exp">
+        <div class="line row">
+          <div class="c-date m"><p class="num">2025.12 – 현재</p></div>
+          <div class="c-title">
+            <h3>학부연구생 · <a href="http://mi.kookmin.ac.kr/" target="_blank" rel="noopener">Machine Intelligence Lab</a></h3>
+            <p class="line-meta">지도교수 이재구</p>
+            <p class="line-body">멀티모달(VLM) 추론 개입 재현과 로봇 조작 정책 학습·실기 평가를 연구하며, 멀티 GPU Linux 서버를 구축·운용합니다. Stanford CS231n·CS224R 강의를 함께 공부했습니다.</p>
+          </div>
+          <div class="c-venue m"><p>국민대학교 인공지능학부</p></div>
         </div>
 
-        <div class="line">
-          <h3>학부 수업 실습 지원 헬퍼 (근로장학생)</h3>
-          <div class="m"><p class="num">2026.03 – 현재</p><p>국민대 SW중심대학사업단</p></div>
-          <p class="line-body">1학기 AI 기초프로그래밍 · 2학기 AI기초원리 실습 지원</p>
+        <div class="line row">
+          <div class="c-date m"><p class="num">2026.03 – 현재</p></div>
+          <div class="c-title">
+            <h3>학부 수업 실습 지원 헬퍼 (근로장학생)</h3>
+            <p class="line-body">1학기 AI 기초프로그래밍 · 2학기 AI기초원리 실습 지원</p>
+          </div>
+          <div class="c-venue m"><p>국민대 SW중심대학사업단</p></div>
         </div>
 
-        <div class="line">
-          <h3>대한민국 공군 병장 만기 전역</h3>
-          <div class="m"><p class="num">2023.05 – 2025.02</p><p>제10전투비행단</p></div>
-          <p class="line-body">항공교통 운영 보조(CQ): 비행 스케줄·활주로 협조, 기상·NOTAM 전달, 이착륙 기록</p>
+        <div class="line row">
+          <div class="c-date m"><p class="num">2023.05 – 2025.02</p></div>
+          <div class="c-title">
+            <h3>대한민국 공군 병장 만기 전역</h3>
+            <p class="line-body">항공교통 운영 보조(CQ): 비행 스케줄·활주로 협조, 기상·NOTAM 전달, 이착륙 기록</p>
+          </div>
+          <div class="c-venue m"><p>제10전투비행단</p></div>
         </div>
 
-        <div class="line">
-          <h3>꾸그(Gguge) 온라인 강사</h3>
-          <div class="m"><p class="num">2022</p><p>(주)글로랑</p></div>
-          <p class="line-body">초등 E-센서보드 로봇 6차시 커리큘럼·교안 직접 제작 및 실시간 수업</p>
+        <div class="line row">
+          <div class="c-date m"><p class="num">2022</p></div>
+          <div class="c-title">
+            <h3>꾸그(Gguge) 온라인 강사</h3>
+            <p class="line-body">초등 E-센서보드 로봇 6차시 커리큘럼·교안 직접 제작 및 실시간 수업</p>
+          </div>
+          <div class="c-venue m"><p>(주)글로랑</p></div>
         </div>
 
-        <div class="line">
-          <h3>국민대학교 인공지능학부 인공지능전공 학사 (졸업 예정)</h3>
-          <div class="m"><p class="num">2022.03 – 2028.02</p><p>소프트웨어융합대학</p></div>
-          <p class="line-body">전체 평점 4.16 / 4.5</p>
+        <div class="line row">
+          <div class="c-date m"><p class="num">2022.03 – 2028.02</p></div>
+          <div class="c-title">
+            <h3>국민대학교 인공지능학부 인공지능전공 학사 (졸업 예정)</h3>
+            <p class="line-body">전체 평점 4.16 / 4.5</p>
+          </div>
+          <div class="c-venue m"><p>소프트웨어융합대학</p></div>
         </div>
       </div>
     </div>
@@ -505,84 +706,100 @@
 
   <section id="certs" class="sec" aria-labelledby="h-certs">
     <div class="wrap">
-      <h2 id="h-certs" class="opener"><span class="opener-t">자격 · 수료</span> <span class="opener-l">CERTIFICATIONS &amp; TRAINING</span></h2>
+      <div class="rh">
+        <h2 id="h-certs" class="opener"><span class="opener-t">자격 · 수료</span> <span class="opener-l">CERTIFICATIONS &amp; TRAINING</span></h2>
+      </div>
 
-      <div class="lines certs">
-        <article class="line">
-          <h3>Google AI 전문 인증서</h3>
-          <div class="m"><p class="num">2026.05–10 (개별 8개 과정)</p></div>
-          <p class="line-meta">Google · Coursera</p>
-          <p class="refs">
-            <a href="https://www.coursera.org/account/accomplishments/specialization/FM7E3VYGLBRC" target="_blank" rel="noopener">인증서(2026.05)</a>
-            <a href="https://www.coursera.org/account/accomplishments/specialization/XJR65NGQMOYS" target="_blank" rel="noopener">인증서(2026.10)</a>
-            <a href="https://www.credly.com/badges/77a2d1b3-a1f5-413c-aaf5-0f42bc33bb51" target="_blank" rel="noopener">Credly</a>
-          </p>
+      <div class="lines ledger certs">
+        <article class="line row">
+          <div class="c-date m"><p class="num">2026.05–10 (개별 8개 과정)</p></div>
+          <div class="c-title"><h3>Google AI 전문 인증서</h3></div>
+          <div class="c-venue"><p class="line-meta">Google · Coursera</p></div>
+          <div class="c-read">
+            <p class="refs">
+              <a href="https://www.coursera.org/account/accomplishments/specialization/FM7E3VYGLBRC" target="_blank" rel="noopener">인증서(2026.05)</a>
+              <a href="https://www.coursera.org/account/accomplishments/specialization/XJR65NGQMOYS" target="_blank" rel="noopener">인증서(2026.10)</a>
+              <a href="https://www.credly.com/badges/77a2d1b3-a1f5-413c-aaf5-0f42bc33bb51" target="_blank" rel="noopener">Credly</a>
+            </p>
+          </div>
         </article>
 
-        <article class="line">
-          <h3>Microsoft Certified: Azure AI Fundamentals</h3>
-          <div class="m"><p class="num">2025.11</p></div>
-          <p class="line-meta">Microsoft</p>
-          <p class="refs">
-            <a href="https://www.credly.com/badges/09c16ff6-00f3-424b-8f2e-f779e5284c1d" target="_blank" rel="noopener">Credly</a>
-          </p>
+        <article class="line row">
+          <div class="c-date m"><p class="num">2025.11</p></div>
+          <div class="c-title"><h3>Microsoft Certified: Azure AI Fundamentals</h3></div>
+          <div class="c-venue"><p class="line-meta">Microsoft</p></div>
+          <div class="c-read">
+            <p class="refs">
+              <a href="https://www.credly.com/badges/09c16ff6-00f3-424b-8f2e-f779e5284c1d" target="_blank" rel="noopener">Credly</a>
+            </p>
+          </div>
         </article>
 
-        <article class="line">
-          <h3>AWS Training &amp; Certification 6개 과정</h3>
-          <div class="m"><p class="num">2025.07</p></div>
-          <p class="line-meta">AWS</p>
+        <article class="line row">
+          <div class="c-date m"><p class="num">2025.07</p></div>
+          <div class="c-title"><h3>AWS Training &amp; Certification 6개 과정</h3></div>
+          <div class="c-venue"><p class="line-meta">AWS</p></div>
+          <div class="c-read"></div>
         </article>
 
-        <article class="line">
-          <h3>PCCE Python3 Lv.2</h3>
-          <div class="m"><p class="num">2025.05</p></div>
-          <p class="line-meta">프로그래머스</p>
+        <article class="line row">
+          <div class="c-date m"><p class="num">2025.05</p></div>
+          <div class="c-title"><h3>PCCE Python3 Lv.2</h3></div>
+          <div class="c-venue"><p class="line-meta">프로그래머스</p></div>
+          <div class="c-read"></div>
         </article>
 
-        <article class="line">
-          <h3>ITQ 정보기술자격 A등급</h3>
-          <div class="m"><p class="num">2024.12</p></div>
-          <p class="line-meta">KPC 한국생산성본부</p>
+        <article class="line row">
+          <div class="c-date m"><p class="num">2024.12</p></div>
+          <div class="c-title"><h3>ITQ 정보기술자격 A등급</h3></div>
+          <div class="c-venue"><p class="line-meta">KPC 한국생산성본부</p></div>
+          <div class="c-read"></div>
         </article>
 
-        <article class="line">
-          <h3>JLPT N2</h3>
-          <div class="m"><p class="num">2024.08</p></div>
-          <p class="line-meta">일본국제교육지원협회</p>
+        <article class="line row">
+          <div class="c-date m"><p class="num">2024.08</p></div>
+          <div class="c-title"><h3>JLPT N2</h3></div>
+          <div class="c-venue"><p class="line-meta">일본국제교육지원협회</p></div>
+          <div class="c-read"></div>
         </article>
 
-        <article class="line">
-          <h3>컴퓨터활용능력 1급</h3>
-          <div class="m"><p class="num">2023.04</p></div>
-          <p class="line-meta">대한상공회의소</p>
+        <article class="line row">
+          <div class="c-date m"><p class="num">2023.04</p></div>
+          <div class="c-title"><h3>컴퓨터활용능력 1급</h3></div>
+          <div class="c-venue"><p class="line-meta">대한상공회의소</p></div>
+          <div class="c-read"></div>
         </article>
 
-        <article class="line">
-          <h3>항공교통안전관리자</h3>
-          <div class="m"><p class="num">2023.04</p></div>
-          <p class="line-meta">한국교통안전공단</p>
+        <article class="line row">
+          <div class="c-date m"><p class="num">2023.04</p></div>
+          <div class="c-title"><h3>항공교통안전관리자</h3></div>
+          <div class="c-venue"><p class="line-meta">한국교통안전공단</p></div>
+          <div class="c-read"></div>
         </article>
 
-        <article class="line">
-          <h3>LG Aimers 2기 Data Intelligence 수료</h3>
-          <div class="m"><p class="num">2023.04</p></div>
-          <p class="line-meta">LG AI연구원</p>
+        <article class="line row">
+          <div class="c-date m"><p class="num">2023.04</p></div>
+          <div class="c-title"><h3>LG Aimers 2기 Data Intelligence 수료</h3></div>
+          <div class="c-venue"><p class="line-meta">LG AI연구원</p></div>
+          <div class="c-read"></div>
         </article>
 
-        <article class="line">
-          <h3>NVIDIA DLI ‘CUDA C/C++ 가속화 컴퓨팅 기초’</h3>
-          <div class="m"><p class="num">2022.10</p></div>
-          <p class="line-meta">NVIDIA</p>
-          <p class="refs">
-            <a href="https://courses.nvidia.com/certificates/147adcdab35d471db883b9bdec31ad83/" target="_blank" rel="noopener">수료증</a>
-          </p>
+        <article class="line row">
+          <div class="c-date m"><p class="num">2022.10</p></div>
+          <div class="c-title"><h3>NVIDIA DLI ‘CUDA C/C++ 가속화 컴퓨팅 기초’</h3></div>
+          <div class="c-venue"><p class="line-meta">NVIDIA</p></div>
+          <div class="c-read">
+            <p class="refs">
+              <a href="https://courses.nvidia.com/certificates/147adcdab35d471db883b9bdec31ad83/" target="_blank" rel="noopener">수료증</a>
+            </p>
+          </div>
         </article>
 
-        <article class="line">
-          <h3>로봇마스터 2급</h3>
-          <div class="m"><p class="num">2014.12</p></div>
-          <p class="line-meta">한국로봇자격검정사업단</p>
+        <article class="line row">
+          <div class="c-date m"><p class="num">2014.12</p></div>
+          <div class="c-title"><h3>로봇마스터 2급</h3></div>
+          <div class="c-venue"><p class="line-meta">한국로봇자격검정사업단</p></div>
+          <div class="c-read"></div>
         </article>
       </div>
     </div>
@@ -590,28 +807,30 @@
 
   <section id="skills" class="sec" aria-labelledby="h-skills">
     <div class="wrap">
-      <h2 id="h-skills" class="opener"><span class="opener-t">기술 · 언어</span> <span class="opener-l">SKILLS &amp; LANGUAGES</span></h2>
+      <div class="rh">
+        <h2 id="h-skills" class="opener"><span class="opener-t">기술 · 언어</span> <span class="opener-l">SKILLS &amp; LANGUAGES</span></h2>
+      </div>
 
-      <dl class="lines skills">
-        <div class="line">
-          <dt>구현</dt>
-          <dd><ul class="inline-list"><li>Python</li><li>PyTorch</li></ul></dd>
+      <dl class="lines ledger skills">
+        <div class="line row">
+          <dt class="c-date">구현</dt>
+          <dd class="c-title"><ul class="inline-list"><li>Python</li><li>PyTorch</li></ul></dd>
         </div>
-        <div class="line">
-          <dt>학습·서빙</dt>
-          <dd><ul class="inline-list"><li>PyTorch DDP</li><li>vLLM</li><li>멀티 GPU Linux 서버 운용</li><li>Docker</li><li>Git</li></ul></dd>
+        <div class="line row">
+          <dt class="c-date">학습·서빙</dt>
+          <dd class="c-title"><ul class="inline-list"><li>PyTorch DDP</li><li>vLLM</li><li>멀티 GPU Linux 서버 운용</li><li>Docker</li><li>Git</li></ul></dd>
         </div>
-        <div class="line">
-          <dt>VLA</dt>
-          <dd><ul class="inline-list"><li>openpi (π0 · π0.5)</li><li>SmolVLA</li><li>LeRobot</li></ul></dd>
+        <div class="line row">
+          <dt class="c-date">VLA</dt>
+          <dd class="c-title"><ul class="inline-list"><li>openpi (π0 · π0.5)</li><li>SmolVLA</li><li>LeRobot</li></ul></dd>
         </div>
-        <div class="line">
-          <dt>로보틱스</dt>
-          <dd><ul class="inline-list"><li>ROS 2 / Nav2</li><li>ManiSkill 3</li><li>NVIDIA Isaac Sim</li></ul></dd>
+        <div class="line row">
+          <dt class="c-date">로보틱스</dt>
+          <dd class="c-title"><ul class="inline-list"><li>ROS 2 / Nav2</li><li>ManiSkill 3</li><li>NVIDIA Isaac Sim</li></ul></dd>
         </div>
-        <div class="line">
-          <dt>언어</dt>
-          <dd><ul class="inline-list"><li>일본어 JLPT N2</li><li>영어 중급(업무상 의사소통)</li></ul></dd>
+        <div class="line row">
+          <dt class="c-date">언어</dt>
+          <dd class="c-title"><ul class="inline-list"><li>일본어 JLPT N2</li><li>영어 중급(업무상 의사소통)</li></ul></dd>
         </div>
       </dl>
     </div>
@@ -619,15 +838,17 @@
 
   <section id="cv" class="sec closing" aria-labelledby="h-cv">
     <div class="wrap">
-      <h2 id="h-cv" class="opener"><span class="opener-t">Contact</span></h2>
-      <div class="closing-body">
-        <p>연구 협업·문의는 이메일로 연락 주세요.</p>
-        <ul class="contact-line">
-          <li><a href="cv.pdf">CV (PDF)</a></li>
-          <li><a href="mailto:mrpc2003@kookmin.ac.kr">Email</a></li>
-          <li><a href="https://github.com/mrpc2003" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/woohyun-kim-118433126/" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="archive.html">Archive</a></li>
+      <div class="rh">
+        <h2 id="h-cv" class="opener"><span class="opener-t">Contact</span> <span class="opener-l">CORRESPONDENCE</span></h2>
+      </div>
+      <div class="closing-body" data-reveal>
+        <p class="closing-line L">연구 협업·문의는 <a class="box" href="mailto:mrpc2003@kookmin.ac.kr">이메일</a>로 연락 주세요.</p>
+        <ul class="tags contact-line">
+          <li><a class="tag" href="cv.pdf">CV (PDF)</a></li>
+          <li><a class="tag solid" href="mailto:mrpc2003@kookmin.ac.kr">Email</a></li>
+          <li><a class="tag" href="https://github.com/mrpc2003" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a class="tag" href="https://www.linkedin.com/in/woohyun-kim-118433126/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a class="tag" href="archive.html">Archive</a></li>
         </ul>
       </div>
     </div>
@@ -635,8 +856,10 @@
 
 </main>
 
-<footer class="colophon">
-  <div class="wrap">© 2026 WOOHYUN KIM · UPDATED 2026.11</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in S"><span class="colophon">© 2026 WOOHYUN KIM · UPDATED 2026.11</span><a class="top-link" href="#top">Back to top</a></div>
+  </div>
 </footer>
 
 </body>
