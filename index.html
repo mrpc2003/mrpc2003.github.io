@@ -458,7 +458,7 @@
           <div class="c-date m"><p class="m-date">2026.03–08 · MI Lab (2인 프로젝트 2건)</p></div>
           <div class="c-title">
             <h3>단일 음식 사진 3D 부피 복원 &amp; NeRF</h3>
-            <p class="desc">SAM 3.1·DepthPro 기반 파이프라인에 크기 의존 Smooth Scale 보정을 더해 Phase-I Private 0.37 · Public 0.44 MAPE를 기록했습니다. 이에 앞선 NeRF 스터디에서는 nerfacto로 세 장면을 학습·렌더했습니다.</p>
+            <p class="desc">SAM 3.1·DepthPro 기반 파이프라인에 크기 의존 Smooth Scale 보정을 더해 Phase-I Private 0.37 · Public 0.44 MAPE를 기록했습니다. 이에 앞선 NeRF 스터디에서는 nerfacto를 예제 장면에서 30,000 iteration 학습한 뒤 직접 촬영한 세 장면을 학습·렌더했습니다.</p>
             <ul class="kw" aria-label="키워드"><li>3D Vision</li><li>Nerfstudio</li></ul>
             <p class="refs">
               <a href="https://github.com/mrpc2003/nerf-project-renders" target="_blank" rel="noopener">NeRF 렌더</a>
@@ -495,9 +495,9 @@
 
       <article class="entry row has-fig" data-cat="llm">
         <div class="row-in">
-          <div class="c-date m"><p class="m-date">2026 · MI Lab LLM 스터디</p></div>
+          <div class="c-date m"><p class="m-date">2026.08 · MI Lab LLM 스터디</p></div>
           <div class="c-title">
-            <h3>GPT-2 124M 구현 및 DDP 분산 학습</h3>
+            <h3>GPT-2 124M 구현 및 DDP 학습 구성 정리</h3>
             <p class="desc">강의를 따라 GPT-2 124M을 구현하고 Hugging Face 공개 가중치를 이식해 문장 생성을 확인했습니다. TF32·BF16·FlashAttention과 DDP 학습 구성을 보고서로 정리했습니다.</p>
             <ul class="kw" aria-label="키워드"><li>GPT-2</li><li>DDP</li></ul>
             <p class="refs">
@@ -513,7 +513,7 @@
 
       <article class="entry row has-fig" data-cat="llm efficient">
         <div class="row-in">
-          <div class="c-date m"><p class="m-date">2026.05 · 교과 개인 과제</p></div>
+          <div class="c-date m"><p class="m-date">2026.05 · 자연어처리 개인 과제</p></div>
           <div class="c-title">
             <h3>DistilBERT LoRA 랭크 스캔 vs 전체 미세조정</h3>
             <p class="desc">SST-2(학습 5,000개 부분집합, 단일 시드)에서 LoRA 랭크 r=4/8/16을 전체 미세조정과 비교했습니다. r=8의 검증 정확도는 0.8589로 전체 미세조정 0.8681보다 0.92%p 낮았고, 최대 CUDA 메모리는 약 60% 적었습니다. Llama-3.1-8B LoRA 파인튜닝은 MI Lab 2인 프로젝트에서 따로 실험했습니다.</p>
@@ -553,10 +553,10 @@
 
       <article class="entry row has-fig" data-cat="efficient">
         <div class="row-in">
-          <div class="c-date m"><p class="m-date">2026 · MI Lab 프로젝트 1 (2인)</p></div>
+          <div class="c-date m"><p class="m-date">2026.01 · MI Lab 프로젝트 1 (2인)</p></div>
           <div class="c-title">
             <h3>GPU 서버 연구 재현성 환경 구축</h3>
-            <p class="desc">Ubuntu 20.04 Server 베어메탈에 NVIDIA 드라이버·Docker·NVIDIA Container Toolkit을 설치하는 스크립트와 PyTorch CUDA 컨테이너 재현 키트를 만들었습니다(Titan Xp).</p>
+            <p class="desc">Ubuntu 22.04 서버에 NVIDIA 드라이버·Docker·NVIDIA Container Toolkit을 설치하고 컨테이너 안에서 PyTorch CUDA 동작을 확인했습니다(Titan Xp, 2026.01). 이후 Ubuntu 20.04용 설치 스크립트 키트로 정리했습니다.</p>
             <ul class="kw" aria-label="키워드"><li>Docker</li><li>CUDA</li></ul>
             <p class="refs">
               <a href="assets/projects/gpu-server/hero.png" target="_blank" rel="noopener">키트 구성 요약</a>
@@ -572,7 +572,7 @@
           <div class="c-date m"><p class="m-date">2026.10–12 · 운영체제의실제</p></div>
           <div class="c-title">
             <h3>TurtleBot4 자율탐사 · ArUco · C-space A*</h3>
-            <p class="desc">5인 팀 기말 프로젝트에서 ROS 2(slam_toolbox·Nav2)와 Occupancy Grid 기반 자율탐사, ArUco 마커 위치 추정을 Isaac Sim으로 검증하고 있습니다. 시뮬레이션 1회 실행에서 마커 3개를 모두 찾았고 최대 위치 오차는 2.46 cm였습니다. 탐사 코드는 공개 저장소(Apache-2.0)를 바탕으로 수정했습니다. C-space A* 경로계획은 같은 과목의 개인 과제로 따로 구현했습니다.</p>
+            <p class="desc">5인 팀 기말 프로젝트에서 ROS 2(slam_toolbox·Nav2)와 Occupancy Grid 기반 자율탐사, ArUco 마커 위치 추정을 Isaac Sim으로 검증하고 있습니다. 시뮬레이션 1회 실행에서 마커 3개를 모두 찾았고 최대 위치 오차는 2.46 cm였습니다. 탐사 코드는 공개 저장소(Apache-2.0)를 바탕으로 수정했고, 실물 TurtleBot4에서 무선 주행과 SLAM 현장 시험도 진행했습니다. C-space A* 경로계획은 같은 과목의 개인 과제로 따로 구현했습니다.</p>
             <ul class="kw" aria-label="키워드"><li>ROS 2</li><li>Nav</li></ul>
             <p class="refs">
               <a href="assets/projects/turtlebot4/fig1-map-markers.png" target="_blank" rel="noopener">지도·마커 위치</a>
@@ -592,7 +592,7 @@
           <div class="c-date m"><p class="m-date">2025.08–11 · 팀 코스메테우스 (5인)</p></div>
           <div class="c-title">
             <h3>CareDian — 고령자 스마트홈 AIoT 음성 허브</h3>
-            <p class="desc">Home Assistant·LG ThinQ API·ESP32 센서·로컬 음성 파이프라인을 통합했습니다. 제23회 임베디드 소프트웨어 경진대회 본선에 진출했고 교내 알파프로젝트에 선정되었습니다.</p>
+            <p class="desc">Home Assistant·LG ThinQ API·ESP32 센서·로컬 음성 파이프라인을 통합했습니다. 제23회 임베디드 소프트웨어 경진대회 스마트 가전 부문 예선을 통과해 결선에 진출했고, 2025-2학기 알파프로젝트Ⅱ 교과로 수행했습니다.</p>
             <ul class="kw" aria-label="키워드"><li>Home Assistant</li><li>ESP32</li></ul>
             <p class="refs">
               <a href="assets/projects/caredian/hero-system.jpg" target="_blank" rel="noopener">시스템 구성도 (팀 공동 자료)</a>
@@ -706,8 +706,8 @@
         <li class="line row">
           <div class="c-date m"><p class="num">2025.11</p></div>
           <div class="c-title">
-            <p class="line-title"><span class="award-res">본선 진출</span> <strong>제23회 임베디드 소프트웨어 경진대회 (CareDian)</strong></p>
-            <p class="line-meta">팀 코스메테우스 · 산업통상자원부 주최, KESSIA 주관 · 국민대학교 알파프로젝트 선정</p>
+            <p class="line-title"><span class="award-res">결선 진출</span> <strong>제23회 임베디드 소프트웨어 경진대회 (CareDian)</strong></p>
+            <p class="line-meta">팀 코스메테우스 · 스마트 가전 부문 예선 통과 · 국민대학교 알파프로젝트Ⅱ 수행</p>
           </div>
           <div class="c-read"></div>
         </li>
