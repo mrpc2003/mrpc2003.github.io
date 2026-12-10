@@ -254,7 +254,12 @@
             <li>LeRobot</li>
             <li>Jetson Orin Nano</li>
           </ul>
-          <p class="refs refs-none">비공개 팀 자료(링크 제외)</p>
+          <p class="refs">
+              <a href="assets/projects/chessrobot/fig2-topview-grid.jpg" target="_blank" rel="noopener">보드 격자 투영</a>
+              <a href="assets/projects/chessrobot/fig3-warped-board.jpg" target="_blank" rel="noopener">보드 펼침</a>
+              <a href="assets/projects/chessrobot/fig4-dashboard-scan.jpg" target="_blank" rel="noopener">스캔 대시보드</a>
+          </p>
+          <p class="refs refs-none">코드는 비공개 팀 자료</p>
         </div>
 
         <figure class="study-fig photo plate">
@@ -340,8 +345,8 @@
       <p class="lead">연구실·수업·대회에서 직접 구현한 프로젝트입니다. 공개 가능한 코드와 자료를 연결했습니다.</p>
 
       <div class="filters tags" role="group" aria-label="프로젝트 분야 필터" hidden>
-        <button class="tag" type="button" data-filter="all" aria-pressed="true">전체 <span class="cnt">16</span></button>
-        <button class="tag" type="button" data-filter="robotics" aria-pressed="false">로보틱스 <span class="cnt">2</span></button>
+        <button class="tag" type="button" data-filter="all" aria-pressed="true">전체 <span class="cnt">17</span></button>
+        <button class="tag" type="button" data-filter="robotics" aria-pressed="false">로보틱스 <span class="cnt">3</span></button>
         <button class="tag" type="button" data-filter="vision" aria-pressed="false">비전 <span class="cnt">4</span></button>
         <button class="tag" type="button" data-filter="llm" aria-pressed="false">LLM·NLP <span class="cnt">3</span></button>
         <button class="tag" type="button" data-filter="efficient" aria-pressed="false">효율화·시스템 <span class="cnt">3</span></button>
@@ -375,16 +380,43 @@
         </div>
       </article>
 
-      <article class="entry row" data-cat="efficient vision" data-m="vlm">
+      <article class="entry row has-fig" data-cat="robotics" data-m="robot">
+        <div class="row-in">
+          <div class="c-date m"><p class="m-date">2026.11 · 생성형AI 개인 과제</p></div>
+          <div class="c-title">
+            <h3>조건부 Diffusion 경로 재계획</h3>
+            <p class="desc">장애물이 바뀐 뒤 경로를 다시 계획하는 문제에서, 조건부 Diffusion으로 후보 경로 K개를 생성하고 공통 검사기로 유효한 최단 경로를 고르는 방법을 실험했습니다. Isaac Sim의 Franka 7관절 팔 500개 장면에서 20 ms 제한일 때 성공률은 Diffusion 100.0%, Lula RRT 26.4%였습니다. 2D 점 로봇에서는 기하 플래너가 100.0%로 Diffusion 98.6%보다 높았습니다. 구현에 AI 코딩 에이전트를 사용했고 사용 내역을 저장소에 기록했습니다.</p>
+            <ul class="kw" aria-label="키워드"><li>Diffusion</li><li>Isaac Sim</li></ul>
+            <p class="refs">
+              <a href="https://github.com/mrpc2003/genai-replan2d" target="_blank" rel="noopener">GitHub</a>
+              <a href="assets/projects/replan2d/fig1-arm-candidates.png" target="_blank" rel="noopener">로봇팔 후보 비교</a>
+              <a href="assets/projects/replan2d/fig3-2d-compare.png" target="_blank" rel="noopener">2D 비교</a>
+              <a href="assets/projects/replan2d/fig2-denoise-latency.png" target="_blank" rel="noopener">지연 분석</a>
+              <a href="assets/projects/replan2d/fig4-denoise-steps.png" target="_blank" rel="noopener">역확산 단계 분석</a>
+            </p>
+          </div>
+          <figure class="c-fig entry-fig"><img src="assets/projects/replan2d/hero.jpg" alt="Isaac Sim에서 Franka 팔의 Diffusion 후보 경로를 시각화한 장면" width="960" height="720" loading="lazy" decoding="async"></figure>
+          <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="로보틱스"><use href="#m-robot"/></svg></div>
+        </div>
+      </article>
+
+      <article class="entry row has-fig" data-cat="efficient vision" data-m="vlm">
         <div class="row-in">
           <div class="c-date m"><p class="m-date">2026.11 · 엣지컴퓨팅 개인 과제</p></div>
-          <div class="c-fig c-track"><p class="m-track"><span class="m-track-k">QUANTIZATION</span> <span class="m-track-v">W4A4 · QAT</span></p></div>
           <div class="c-title">
             <h3>가지치기·4비트 양자화 평가</h3>
             <p class="desc">ResNet-18(CIFAR-100)에서 비구조적 희소화와 채널 단위 구조적 가지치기를 비교해, 밀집 연산 환경(CPU 1-thread, batch 1)에서는 구조적 가지치기에서만 추론 지연이 약 49% 감소함을 확인했습니다. MobileNetV2 W4A4는 PTQ 61.54% → 15에폭 QAT 71.42%였습니다.</p>
             <ul class="kw" aria-label="키워드"><li>Pruning</li><li>PTQ/QAT</li></ul>
-            <p class="refs refs-none">비공개 과제</p>
+            <p class="refs">
+              <a href="assets/projects/pruning-quant/hero.png" target="_blank" rel="noopener">비용 그래프</a>
+              <a href="assets/projects/pruning-quant/fig1-pruning-accuracy.png" target="_blank" rel="noopener">가지치기 정확도</a>
+              <a href="assets/projects/pruning-quant/fig2-quant-accuracy.png" target="_blank" rel="noopener">양자화 정확도</a>
+              <a href="assets/projects/pruning-quant/fig3-quant-granularity.png" target="_blank" rel="noopener">양자화 단위 SQNR</a>
+              <a href="assets/projects/pruning-quant/fig4-qat-curve.png" target="_blank" rel="noopener">QAT 곡선</a>
+            </p>
+            <p class="refs refs-none">코드는 비공개 과제</p>
           </div>
+          <figure class="c-fig entry-fig is-diagram"><img src="assets/projects/pruning-quant/hero.png" alt="가지치기 비율별 이론 MAC 감소, GPU 처리량, CPU 1스레드 지연 단축 배수 그래프" width="1600" height="497" loading="lazy" decoding="async"></figure>
           <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="비전"><use href="#m-vlm"/></svg></div>
         </div>
       </article>
@@ -423,13 +455,17 @@
 
       <article class="entry row has-fig" data-cat="vision" data-m="vlm">
         <div class="row-in">
-          <div class="c-date m"><p class="m-date">2026.03–08 · MI Lab (2인)</p></div>
+          <div class="c-date m"><p class="m-date">2026.03–08 · MI Lab (2인 프로젝트 2건)</p></div>
           <div class="c-title">
             <h3>단일 음식 사진 3D 부피 복원 &amp; NeRF</h3>
-            <p class="desc">SAM 3.1·DepthPro 기반 파이프라인에 크기 의존 Smooth Scale 보정을 더해 Phase-I Private 0.37 MAPE를 기록했고, 선행 스터디로 nerfacto 30k 학습·렌더를 수행했습니다.</p>
+            <p class="desc">SAM 3.1·DepthPro 기반 파이프라인에 크기 의존 Smooth Scale 보정을 더해 Phase-I Private 0.37 · Public 0.44 MAPE를 기록했습니다. 이에 앞선 NeRF 스터디에서는 nerfacto로 세 장면을 학습·렌더했습니다.</p>
             <ul class="kw" aria-label="키워드"><li>3D Vision</li><li>Nerfstudio</li></ul>
             <p class="refs">
               <a href="https://github.com/mrpc2003/nerf-project-renders" target="_blank" rel="noopener">NeRF 렌더</a>
+              <a href="assets/projects/food3d-nerf/fig1-pipeline.png" target="_blank" rel="noopener">파이프라인</a>
+              <a href="assets/projects/food3d-nerf/hero-smooth-scale-curve.png" target="_blank" rel="noopener">Smooth Scale 곡선</a>
+              <a href="assets/projects/food3d-nerf/fig2-calibration-table.png" target="_blank" rel="noopener">보정 비교</a>
+              <a href="assets/projects/food3d-nerf/fig4-nerf-psnr-ssim.png" target="_blank" rel="noopener">NeRF PSNR·SSIM</a>
             </p>
           </div>
           <figure class="c-fig entry-fig"><img src="assets/img/nerf.jpg" alt="Nerfstudio nerfacto 렌더링 결과 프레임" width="540" height="338" loading="lazy" decoding="async"></figure>
@@ -437,93 +473,133 @@
         </div>
       </article>
 
-      <article class="entry row" data-cat="vision" data-m="vlm">
+      <article class="entry row has-fig" data-cat="vision" data-m="vlm">
         <div class="row-in">
           <div class="c-date m"><p class="m-date">2026.07 · MI Lab 프로젝트 3</p></div>
-          <div class="c-fig c-track"><p class="m-track"><span class="m-track-k">CALIBRATION</span> <span class="m-track-v">ViT / Swin / ResNet</span></p></div>
           <div class="c-title">
             <h3>ViT · Swin · ResNet-50 아키텍처·보정 재현</h3>
             <p class="desc">Park &amp; Kim (ICLR 2022)을 부분 재현해 CIFAR-100 300에폭에서 ResNet-50 82.53% · Swin-Ti 76.45% · ViT-Ti 67.36%를 비교하고, ECE와 NLL·Brier 사이의 지표 순위 차이를 관찰했습니다.</p>
             <ul class="kw" aria-label="키워드"><li>ViT</li><li>Calibration</li></ul>
+            <p class="refs">
+              <a href="assets/projects/vit-calibration/slides.pdf" target="_blank" rel="noopener">발표 자료 (PDF)</a>
+              <a href="assets/projects/vit-calibration/fig1-calibration.png" target="_blank" rel="noopener">보정 지표</a>
+              <a href="assets/projects/vit-calibration/fig2-history.png" target="_blank" rel="noopener">학습 추이</a>
+              <a href="assets/projects/vit-calibration/fig3-sd-audit.png" target="_blank" rel="noopener">공식 체크포인트 대조</a>
+              <a href="assets/projects/vit-calibration/fig4-efficiency.png" target="_blank" rel="noopener">처리량·메모리</a>
+            </p>
           </div>
+          <figure class="c-fig entry-fig is-diagram"><img src="assets/projects/vit-calibration/hero.png" alt="CIFAR-100 300에폭 최종 Top-1 정확도 비교 막대그래프" width="1600" height="900" loading="lazy" decoding="async"></figure>
           <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="비전"><use href="#m-vlm"/></svg></div>
         </div>
       </article>
 
-      <article class="entry row" data-cat="llm">
+      <article class="entry row has-fig" data-cat="llm">
         <div class="row-in">
           <div class="c-date m"><p class="m-date">2026 · MI Lab LLM 스터디</p></div>
-          <div class="c-fig c-track"><p class="m-track"><span class="m-track-k">DISTRIBUTED LLM</span> <span class="m-track-v">GPT-2 124M · DDP</span></p></div>
           <div class="c-title">
             <h3>GPT-2 124M 구현 및 DDP 분산 학습</h3>
-            <p class="desc">GPT-2 124M을 바닥부터 구현해 Hugging Face 가중치 이식 일치를 검증하고 TF32·BF16·FlashAttention·DDP 설정을 정리했습니다.</p>
+            <p class="desc">강의를 따라 GPT-2 124M을 구현하고 Hugging Face 공개 가중치를 이식해 문장 생성을 확인했습니다. TF32·BF16·FlashAttention과 DDP 학습 구성을 보고서로 정리했습니다.</p>
             <ul class="kw" aria-label="키워드"><li>GPT-2</li><li>DDP</li></ul>
+            <p class="refs">
+              <a href="assets/projects/gpt2-ddp/report.pdf" target="_blank" rel="noopener">보고서 (PDF)</a>
+              <a href="assets/projects/gpt2-ddp/fig1.png" target="_blank" rel="noopener">모델 구성</a>
+              <a href="assets/projects/gpt2-ddp/fig2.png" target="_blank" rel="noopener">DDP 구성</a>
+            </p>
           </div>
+          <figure class="c-fig entry-fig is-diagram"><img src="assets/projects/gpt2-ddp/hero.png" alt="GPT-2 학습 최적화 기법(TF32, BF16, torch.compile, FlashAttention 등)을 정리한 보고서 표" width="1515" height="606" loading="lazy" decoding="async"></figure>
           <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="LLM·NLP"><use href="#m-other"/></svg></div>
         </div>
       </article>
 
-      <article class="entry row" data-cat="llm efficient">
+      <article class="entry row has-fig" data-cat="llm efficient">
         <div class="row-in">
-          <div class="c-date m"><p class="m-date">2026.05 · 자연어처리 · MI Lab 프로젝트 2</p></div>
-          <div class="c-fig c-track"><p class="m-track"><span class="m-track-k">PEFT · LORA</span> <span class="m-track-v">LoRA r=4/8/16</span></p></div>
+          <div class="c-date m"><p class="m-date">2026.05 · 교과 개인 과제</p></div>
           <div class="c-title">
             <h3>DistilBERT LoRA 랭크 스캔 vs 전체 미세조정</h3>
-            <p class="desc">SST-2에서 LoRA 랭크(r=4/8/16)별 메모리·성능을 전체 미세조정과 비교하고 LLaMA 3.1 LoRA 파인튜닝을 실험했습니다.</p>
+            <p class="desc">SST-2(학습 5,000개 부분집합, 단일 시드)에서 LoRA 랭크 r=4/8/16을 전체 미세조정과 비교했습니다. r=8의 검증 정확도는 0.8589로 전체 미세조정 0.8681보다 0.92%p 낮았고, 최대 CUDA 메모리는 약 60% 적었습니다. Llama-3.1-8B LoRA 파인튜닝은 MI Lab 2인 프로젝트에서 따로 실험했습니다.</p>
             <ul class="kw" aria-label="키워드"><li>LoRA</li><li>PEFT</li></ul>
+            <p class="refs">
+              <a href="assets/projects/lora-sst2/report-v4.pdf" target="_blank" rel="noopener">보고서 (PDF)</a>
+              <a href="assets/projects/lora-sst2/fig1-loss-curves.png" target="_blank" rel="noopener">손실 곡선</a>
+              <a href="assets/projects/lora-sst2/fig2-epoch-eval.png" target="_blank" rel="noopener">에폭별 평가</a>
+              <a href="assets/projects/lora-sst2/fig3-param-efficiency.png" target="_blank" rel="noopener">파라미터 효율</a>
+              <a href="assets/projects/lora-sst2/fig4-agreement.png" target="_blank" rel="noopener">예측 일치 분석</a>
+            </p>
           </div>
+          <figure class="c-fig entry-fig is-diagram"><img src="assets/projects/lora-sst2/fig3-param-efficiency.png" alt="학습 파라미터 수 대비 SST-2 검증 정확도 산점도" width="1440" height="792" loading="lazy" decoding="async"></figure>
           <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="LLM·NLP"><use href="#m-other"/></svg></div>
         </div>
       </article>
 
-      <article class="entry row" data-cat="llm">
+      <article class="entry row has-fig" data-cat="llm">
         <div class="row-in">
           <div class="c-date m"><p class="m-date">2026.07 · MI Lab</p></div>
-          <div class="c-fig c-track"><p class="m-track"><span class="m-track-k">PROMPT OPT</span> <span class="m-track-v">DSPy · GEPA</span></p></div>
           <div class="c-title">
             <h3>Hermes Agent 구조 분석 &amp; DSPy·GEPA 스킬 최적화</h3>
-            <p class="desc">Hermes Agent 아키텍처를 정리하고, 실패 로그를 바탕으로 DSPy·GEPA로 SKILL.md 프롬프트를 진화시키는 실험을 했습니다.</p>
+            <p class="desc">Hermes 운용 구성을 정리하고, DSPy·GEPA로 SKILL.md 후보를 만들어 평가했습니다. 공통 holdout 22건에서 최종 판정 일치가 7건에서 14건으로 늘었지만, 실제 세션에서 만든 4건에서는 개선을 확인하지 못해 후보를 채택하지 않았습니다.</p>
             <ul class="kw" aria-label="키워드"><li>Agents</li><li>DSPy</li></ul>
+            <p class="refs">
+              <a href="assets/projects/hermes-gepa/discovery24-gepa-slides.pdf" target="_blank" rel="noopener">발표 자료 (PDF)</a>
+              <a href="assets/projects/hermes-gepa/fig3-dataset.png" target="_blank" rel="noopener">평가 데이터</a>
+              <a href="assets/projects/hermes-gepa/fig1-source-split.png" target="_blank" rel="noopener">출처별 결과</a>
+              <a href="assets/projects/hermes-gepa/fig2-decision.png" target="_blank" rel="noopener">채택 판단</a>
+              <a href="assets/projects/hermes-gepa/fig4-system-layers.png" target="_blank" rel="noopener">운용 구성</a>
+            </p>
           </div>
+          <figure class="c-fig entry-fig is-diagram"><img src="assets/projects/hermes-gepa/hero.png" alt="공통 holdout 22건에서 기준 프롬프트와 GEPA 후보를 비교한 결과 슬라이드" width="1600" height="900" loading="lazy" decoding="async"></figure>
           <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="LLM·NLP"><use href="#m-other"/></svg></div>
         </div>
       </article>
 
-      <article class="entry row" data-cat="efficient">
+      <article class="entry row has-fig" data-cat="efficient">
         <div class="row-in">
           <div class="c-date m"><p class="m-date">2026 · MI Lab 프로젝트 1 (2인)</p></div>
-          <div class="c-fig c-track"><p class="m-track"><span class="m-track-k">GPU INFRA</span> <span class="m-track-v">Docker · CUDA</span></p></div>
           <div class="c-title">
             <h3>GPU 서버 연구 재현성 환경 구축</h3>
-            <p class="desc">Ubuntu 22.04 베어메탈에 NVIDIA 드라이버·Docker·NVIDIA Container Toolkit을 구성하고 PyTorch CUDA 컨테이너 재현 키트를 만들었습니다(Titan Xp).</p>
+            <p class="desc">Ubuntu 20.04 Server 베어메탈에 NVIDIA 드라이버·Docker·NVIDIA Container Toolkit을 설치하는 스크립트와 PyTorch CUDA 컨테이너 재현 키트를 만들었습니다(Titan Xp).</p>
             <ul class="kw" aria-label="키워드"><li>Docker</li><li>CUDA</li></ul>
+            <p class="refs">
+              <a href="assets/projects/gpu-server/hero.png" target="_blank" rel="noopener">키트 구성 요약</a>
+            </p>
           </div>
+          <figure class="c-fig entry-fig is-diagram"><img src="assets/projects/gpu-server/hero.png" alt="Titan Xp용 PyTorch CUDA Docker 키트의 설치 단계와 파일 구성 요약" width="1600" height="900" loading="lazy" decoding="async"></figure>
           <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="효율화·시스템"><use href="#m-other"/></svg></div>
         </div>
       </article>
 
-      <article class="entry row" data-cat="robotics" data-m="robot">
+      <article class="entry row has-fig" data-cat="robotics" data-m="robot">
         <div class="row-in">
-          <div class="c-date m"><p class="m-date">2026.10–11 · 운영체제의실제</p></div>
-          <div class="c-fig c-track"><p class="m-track"><span class="m-track-k">ROS 2 NAV</span> <span class="m-track-v">ROS 2 · A*</span></p></div>
+          <div class="c-date m"><p class="m-date">2026.10–12 · 운영체제의실제</p></div>
           <div class="c-title">
             <h3>TurtleBot4 자율탐사 · ArUco · C-space A*</h3>
-            <p class="desc">ROS 2와 Occupancy Grid 기반으로 목표를 탐색하고, ArUco 위치 추정과 C-space A* 경로계획을 구현했습니다.</p>
+            <p class="desc">5인 팀 기말 프로젝트에서 ROS 2(slam_toolbox·Nav2)와 Occupancy Grid 기반 자율탐사, ArUco 마커 위치 추정을 Isaac Sim으로 검증하고 있습니다. 시뮬레이션 1회 실행에서 마커 3개를 모두 찾았고 최대 위치 오차는 2.46 cm였습니다. 탐사 코드는 공개 저장소(Apache-2.0)를 바탕으로 수정했습니다. C-space A* 경로계획은 같은 과목의 개인 과제로 따로 구현했습니다.</p>
             <ul class="kw" aria-label="키워드"><li>ROS 2</li><li>Nav</li></ul>
+            <p class="refs">
+              <a href="assets/projects/turtlebot4/fig1-map-markers.png" target="_blank" rel="noopener">지도·마커 위치</a>
+              <a href="assets/projects/turtlebot4/fig2-sim-studio.jpg" target="_blank" rel="noopener">시뮬레이션 환경</a>
+              <a href="assets/projects/turtlebot4/fig3-cspace-astar.png" target="_blank" rel="noopener">C-space A* (개인 과제)</a>
+              <a href="assets/projects/turtlebot4/fig4-arm-cspace.png" target="_blank" rel="noopener">로봇팔 C-space (개인 과제)</a>
+            </p>
+            <p class="refs refs-none">코드는 비공개 과제</p>
           </div>
+          <figure class="c-fig entry-fig"><img src="assets/projects/turtlebot4/hero.jpg" alt="Isaac Sim에서 TurtleBot4 전방 카메라가 ArUco 마커를 검출한 프레임" width="1280" height="720" loading="lazy" decoding="async"></figure>
           <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="로보틱스"><use href="#m-robot"/></svg></div>
         </div>
       </article>
 
-      <article class="entry row" data-cat="iot">
+      <article class="entry row has-fig" data-cat="iot">
         <div class="row-in">
           <div class="c-date m"><p class="m-date">2025.08–11 · 팀 코스메테우스 (5인)</p></div>
-          <div class="c-fig c-track"><p class="m-track"><span class="m-track-k">SMART HOME AIoT</span> <span class="m-track-v">AIoT Voice Hub</span></p></div>
           <div class="c-title">
             <h3>CareDian — 고령자 스마트홈 AIoT 음성 허브</h3>
             <p class="desc">Home Assistant·LG ThinQ API·ESP32 센서·로컬 음성 파이프라인을 통합했습니다. 제23회 임베디드 소프트웨어 경진대회 본선에 진출했고 교내 알파프로젝트에 선정되었습니다.</p>
             <ul class="kw" aria-label="키워드"><li>Home Assistant</li><li>ESP32</li></ul>
+            <p class="refs">
+              <a href="assets/projects/caredian/hero-system.jpg" target="_blank" rel="noopener">시스템 구성도 (팀 공동 자료)</a>
+            </p>
+            <p class="refs refs-none">코드는 비공개 팀 자료</p>
           </div>
+          <figure class="c-fig entry-fig is-diagram"><img src="assets/projects/caredian/hero-system.jpg" alt="CareDian 전체 시스템 구성도 (팀 공동 자료)" width="1460" height="926" loading="lazy" decoding="async"></figure>
           <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="IoT·임베디드"><use href="#m-other"/></svg></div>
         </div>
       </article>
@@ -533,8 +609,15 @@
           <div class="c-date m"><p class="m-date">2025.06 · 국민대 조형대학 주최</p></div>
           <div class="c-title">
             <h3>NomadDesk Pro — Fusion360 Design Contest 동상</h3>
-            <p class="desc">디지털 노마드를 위한 이동식 3패널 접이식 워크스테이션을 Fusion360으로 설계하고 A1 패널을 제작해 개인 출품했습니다.</p>
+            <p class="desc">디지털 노마드를 위한 접이식 모듈형 데스크 오거나이저를 Fusion360으로 설계하고 A1 패널을 제작해 개인 출품했습니다.</p>
             <ul class="kw" aria-label="키워드"><li>Fusion360</li><li>Product Design</li></ul>
+            <p class="refs">
+              <a href="assets/projects/nomaddesk/nomaddesk-a1-panel.pdf" target="_blank" rel="noopener">A1 패널 (PDF)</a>
+              <a href="assets/projects/nomaddesk/panel.jpg" target="_blank" rel="noopener">패널 이미지</a>
+              <a href="assets/projects/nomaddesk/features.jpg" target="_blank" rel="noopener">핵심 기능</a>
+              <a href="assets/projects/nomaddesk/structure.jpg" target="_blank" rel="noopener">구조·치수</a>
+              <a href="assets/projects/nomaddesk/award.jpg" target="_blank" rel="noopener">시상 화면</a>
+            </p>
           </div>
           <figure class="c-fig entry-fig"><img src="assets/img/nomaddesk.jpg" alt="NomadDesk Pro 모듈형 워크스테이션 설계 렌더링" width="1011" height="552" loading="lazy" decoding="async"></figure>
           <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="디자인"><use href="#m-other"/></svg></div>
@@ -557,19 +640,20 @@
         </div>
       </article>
 
-      <article class="entry row" data-cat="iot">
+      <article class="entry row has-fig" data-cat="iot">
         <div class="row-in">
           <div class="c-date m"><p class="m-date">2022 · KOSS IoT 부트캠프</p></div>
-          <div class="c-fig c-track"><p class="m-track"><span class="m-track-k">IOT SYSTEM</span> <span class="m-track-v">ESP8266 · MQTT</span></p></div>
           <div class="c-title">
             <h3>침입 감지 IoT &amp; MQTT 실내 환경 모니터</h3>
-            <p class="desc">ESP8266·Raspberry Pi·MQTT·Node.js·PyQt5로 출입 감지 시스템과 실내 환경 모니터를 구현했습니다.</p>
+            <p class="desc">KOSS IoT 부트캠프에서 3인 팀으로 출입 감지 시스템을 만들며 ESP8266 회로와 펌웨어를 맡았습니다. 부트캠프 실습으로 Raspberry Pi·MQTT·Node.js·PyQt5 기반 실내 환경 모니터도 구성했습니다.</p>
             <ul class="kw" aria-label="키워드"><li>MQTT</li><li>ESP8266</li></ul>
             <p class="refs">
               <a href="https://github.com/mrpc2003/iot-entrance-detection" target="_blank" rel="noopener">침입 감지</a>
               <a href="https://github.com/mrpc2003/mqtt-indoor-environment-monitor" target="_blank" rel="noopener">실내 모니터</a>
+              <a href="assets/projects/iot-koss/fig1.png" target="_blank" rel="noopener">시리얼·MQTT 로그</a>
             </p>
           </div>
+          <figure class="c-fig entry-fig"><img src="assets/projects/iot-koss/hero.jpg" alt="WeMos D1(ESP8266)에 PIR 센서와 LED를 연결한 침입 감지 회로" width="1600" height="1333" loading="lazy" decoding="async"></figure>
           <div class="c-mod"><svg class="mk" viewBox="0 0 22 14" role="img" aria-label="IoT·임베디드"><use href="#m-other"/></svg></div>
         </div>
       </article>
@@ -739,14 +823,22 @@
           <div class="c-date m"><p class="num">2025.07</p></div>
           <div class="c-title"><h3>AWS Training &amp; Certification 6개 과정</h3></div>
           <div class="c-venue"><p class="line-meta">AWS</p></div>
-          <div class="c-read"></div>
+          <div class="c-read">
+            <p class="refs">
+              <a href="assets/projects/certs/aws-certificates.pdf" target="_blank" rel="noopener">수료증 (PDF)</a>
+            </p>
+          </div>
         </article>
 
         <article class="line row">
           <div class="c-date m"><p class="num">2025.05</p></div>
           <div class="c-title"><h3>PCCE Python3 Lv.2</h3></div>
           <div class="c-venue"><p class="line-meta">프로그래머스</p></div>
-          <div class="c-read"></div>
+          <div class="c-read">
+            <p class="refs">
+              <a href="assets/projects/certs/pcce.jpg" target="_blank" rel="noopener">인증서</a>
+            </p>
+          </div>
         </article>
 
         <article class="line row">
@@ -760,7 +852,11 @@
           <div class="c-date m"><p class="num">2024.08</p></div>
           <div class="c-title"><h3>JLPT N2</h3></div>
           <div class="c-venue"><p class="line-meta">일본국제교육지원협회</p></div>
-          <div class="c-read"></div>
+          <div class="c-read">
+            <p class="refs">
+              <a href="assets/projects/certs/jlpt-n2.jpg" target="_blank" rel="noopener">성적 확인</a>
+            </p>
+          </div>
         </article>
 
         <article class="line row">
@@ -781,7 +877,11 @@
           <div class="c-date m"><p class="num">2023.04</p></div>
           <div class="c-title"><h3>LG Aimers 2기 Data Intelligence 수료</h3></div>
           <div class="c-venue"><p class="line-meta">LG AI연구원</p></div>
-          <div class="c-read"></div>
+          <div class="c-read">
+            <p class="refs">
+              <a href="assets/projects/certs/lg-aimers.jpg" target="_blank" rel="noopener">수료증</a>
+            </p>
+          </div>
         </article>
 
         <article class="line row">
@@ -858,7 +958,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-in S"><span class="colophon">© 2026 WOOHYUN KIM · UPDATED 2026.11</span><a class="top-link" href="#top">Back to top</a></div>
+    <div class="foot-in S"><span class="colophon">© 2026 WOOHYUN KIM · UPDATED 2026.12</span><a class="top-link" href="#top">Back to top</a></div>
   </div>
 </footer>
 
