@@ -4,13 +4,13 @@
   const root = document.documentElement;
 
   /* Typesetting: Chrome, Safari and Firefox break Korean lines next to the middle dot even
-     under word-break: keep-all, so a line could open on "·". Each dot is glued to the
-     character before it; short dot-joined compounds, parentheticals, hyphenated names and
-     "a → b" pairs are kept whole.
+     under word-break: keep-all, so a line could open on "·". Separators are structure now
+     (hairline lists, commas, ~); the dots left are the owner's tight compounds (구조적·논리적),
+     the wordmark and the colophon. Each dot is glued to the character before it; short
+     compounds, parentheticals, hyphenated names and "a → b" pairs are kept whole.
      The text is unchanged; only nowrap spans are added, and without JS the page still reads,
      just with looser breaks. */
   const SHORT = 14;
-  const LINK_MAX = window.innerWidth >= 480 ? 24 : 16;
   const glue = (text) => {
     const span = document.createElement('span');
     span.className = 'nb';
@@ -19,7 +19,7 @@
   };
   const keepTogether = (node) => {
     const text = node.nodeValue;
-    const pattern = /((?:[^\s(]*\([^()]{1,16}\)[^\s·(]*·?|\S+ → \S+|(?<![\w.-])[A-Za-z0-9.+]+(?:-[A-Za-z0-9.+]+)+(?![\w-]))(?:\s·(?=\s|$))?)|(\S*[^\s·]·\S*(?:\s·(?=\s|$))?)|(\S)(\s+·)(?=\s|$)|^(\s*·)(?=\s|$)/g;
+    const pattern = /((?:[^\s(]*\([^()]{1,16}\)[^\s·(]*·?|\S+ → \S+|(?<![\w.-])[A-Za-z0-9.+]+(?:-[A-Za-z0-9.+]+)+(?![\w-]))(?:\s·(?=\s|$))?)|(\S*[^\s·]·\S*(?:\s·(?=\s|$))?)|(\S)(\s+·)(?=\s|$)/g;
     const frag = document.createDocumentFragment();
     let last = 0;
     let changed = false;
@@ -32,7 +32,6 @@
       if (match.index > last) frag.appendChild(document.createTextNode(text.slice(last, match.index)));
       if (match[1]) {
         frag.appendChild(glue(match[1]));
-        changed = true;
       } else if (match[2]) {
         if (match[2].replace(/\s·$/, '').length <= SHORT) {
           frag.appendChild(glue(match[2]));
@@ -41,22 +40,10 @@
             if (part) frag.appendChild(i % 2 ? glue(part) : document.createTextNode(part));
           });
         }
-        changed = true;
-      } else if (match[3]) {
-        frag.appendChild(glue(match[3] + match[4]));
-        changed = true;
       } else {
-        const prev = node.previousSibling;
-        if (prev && prev.nodeType === 1 && prev.textContent.length <= LINK_MAX && !frag.childNodes.length) {
-          const wrap = glue('');
-          node.parentNode.insertBefore(wrap, prev);
-          wrap.appendChild(prev);
-          wrap.appendChild(document.createTextNode(match[5]));
-          changed = true;
-        } else {
-          frag.appendChild(document.createTextNode(match[5]));
-        }
+        frag.appendChild(glue(match[3] + match[4]));
       }
+      changed = true;
       last = pattern.lastIndex;
     }
     if (!changed) return;
